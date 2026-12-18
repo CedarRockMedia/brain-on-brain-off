@@ -13,11 +13,23 @@ android {
         // Raise versionCode by 1 for every upload to Google Play.
         versionCode 1
         versionName '1.0'
+        resValue 'string', 'app_name', 'Brain On Brain Off'
+    }
+
+    buildFeatures {
+        resValues true
     }
 
     buildTypes {
         release {
             minifyEnabled false
+        }
+        // Test build for installing directly on a phone. It installs next to
+        // the Google Play version instead of replacing it.
+        debug {
+            applicationIdSuffix '.test'
+            versionNameSuffix '-test'
+            resValue 'string', 'app_name', 'BOBO Test'
         }
     }
 

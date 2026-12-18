@@ -36,7 +36,7 @@ jobs:
           cp -r index.html img snd fonts android/app/src/main/assets/www/
 
       - name: Build release bundle (unsigned)
-        run: gradle -p android --no-daemon bundleRelease
+        run: gradle -p android --no-daemon bundleRelease assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
@@ -47,10 +47,11 @@ jobs:
       - name: Put the unsigned bundle on the builds branch
         run: |
           mkdir /tmp/out && cp android/app/build/outputs/bundle/release/app-release.aab /tmp/out/brain-on-brain-off-unsigned.aab
+          cp android/app/build/outputs/apk/debug/app-debug.apk /tmp/out/brain-on-brain-off-test.apk
           cd /tmp/out
           git init -q -b builds
           git config user.name "Cedar Rock Media build"
           git config user.email "david@cedarrockmedia.com"
-          echo "Unsigned build of ${GITHUB_SHA}" > README.md
+          printf "Build of %s\n\nTest app for a phone: brain-on-brain-off-test.apk\nPlay upload (unsigned): brain-on-brain-off-unsigned.aab\n" "${GITHUB_SHA}" > README.md
           git add -A && git commit -qm "Unsigned bundle from ${GITHUB_SHA}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" builds
