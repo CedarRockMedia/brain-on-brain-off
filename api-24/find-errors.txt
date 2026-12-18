@@ -1,4 +1,0 @@
-pid 2622 pages ['https://appassets.androidplatform.net/assets/www/index.html']
-pid 2622 pages ['https://appassets.androidplatform.net/assets/www/index.html']
-pid 2622 pages ['https://appassets.androidplatform.net/assets/www/index.html']
-pid 2622 pages ['https://appassets.androidplatform.net/assets/www/index.html']
