@@ -42,20 +42,20 @@ h2.title{margin:4px 0 12px;font-size:30px;font-weight:600;text-align:center;lett
 <div id="splash" role="button" tabindex="0" aria-label="Brain On Brain Off. Tap to begin"><span class="lbl">Tap to begin</span></div>
 
 <style>
-#oath{justify-content:center;align-items:center;gap:18px}
-#oath .scrollpl{max-width:430px;background:url(img/plaque.webp) center/100% 100%;padding:clamp(22px,6vw,34px);font-size:clamp(16.5px,4.4vw,20px);line-height:1.38;text-align:justify;hyphens:auto;text-shadow:0 1px 2px #000}
+#oath{justify-content:safe center;align-items:center;gap:clamp(8px,1.8dvh,18px);overflow-y:auto}
+#oath .scrollpl{max-width:430px;background:url(img/plaque.webp) center/100% 100%;flex:none;padding:clamp(16px,5vw,32px) clamp(18px,5.5vw,34px);font-size:clamp(13.5px,min(4.3vw,2.45dvh),20px);line-height:1.32;text-align:justify;hyphens:none;text-shadow:0 1px 2px #000}
 #oath .scrollpl p{margin:0}
-#oath h2{margin:0;font-size:clamp(24px,7vw,32px);text-transform:uppercase;letter-spacing:.04em}
-.hold{position:relative;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#4a3524,#1e150d 70%);box-shadow:0 0 0 3px var(--brass2),0 0 0 5px #000,0 10px 24px #000;touch-action:none}
-.hold svg{position:absolute;inset:-8px;width:148px;height:148px;transform:rotate(-90deg)}
+#oath h2{flex:none;margin:0;font-size:clamp(20px,min(6.6vw,3.6dvh),32px);text-transform:uppercase;letter-spacing:.04em}
+.hold{flex:none;position:relative;width:clamp(86px,14dvh,132px);height:clamp(86px,14dvh,132px);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#4a3524,#1e150d 70%);box-shadow:0 0 0 3px var(--brass2),0 0 0 5px #000,0 10px 24px #000;touch-action:none}
+.hold svg{position:absolute;left:-6%;top:-6%;width:112%;height:112%;transform:rotate(-90deg)}
 .hold circle{fill:none;stroke:var(--amber);stroke-width:5;stroke-linecap:round;stroke-dasharray:440;stroke-dashoffset:440;filter:drop-shadow(0 0 6px var(--amber))}
-.hold span{font-size:19px;text-transform:uppercase;text-align:center;line-height:1.05;letter-spacing:.04em}
-#oath small{opacity:.75;font-size:15px;text-align:center;max-width:320px}
+.hold span{font-size:clamp(15px,2.4dvh,19px);text-transform:uppercase;text-align:center;line-height:1.05;letter-spacing:.04em}
+#oath small{flex:none;opacity:.75;font-size:14px;text-align:center;max-width:320px}
 </style>
 <section class="page" id="oath">
 <h2>Maximum Mind Oath</h2>
 <div class="scrollpl"><p>I understand that I have been entrusted with the most powerful, highly sophisticated personal computer the world has ever seen, my own brain. I accept the responsibility to develop this gift to the outer limits of my potential. Distractions are everywhere: parties, ballgames, movies, television and social networking - all excuses to procrastinate and avoid this all-important assignment. I am the only one with the ability to develop this gift and build for my future. It's the only smart thing to do.</p></div>
-<button class="hold" id="hold" aria-label="Press and hold to take the oath"><svg viewBox="0 0 148 148"><circle cx="74" cy="74" r="70" id="holdRing"/></svg><span>I<br>Agree</span></button>
+<button class="hold" id="hold" aria-label="Press and hold to take the oath"><svg viewBox="0 0 148 148"><circle cx="74" cy="74" r="70" id="holdRing"/></svg><span>I Agree</span></button>
 <small id="holdHint">Press and hold to take the oath</small>
 </section>
 
