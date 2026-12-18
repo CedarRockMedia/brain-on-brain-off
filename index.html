@@ -6,8 +6,7 @@
 <title>Brain On Brain Off</title>
 <meta name="claude:search" content="Brain On Brain Off is a steampunk study timer. You take the Maximum Mind Oath and throw a brass lever to light up a brain in a glass bell jar while a nixie-tube clock counts your study time. Generated ambient sounds such as rain, fireplace, brown noise and binaural beats play while you focus. Similar to a focus timer app.">
 <link rel="icon" href="img/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nixie+One&family=Oswald:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:dark;--gold:#ecdcaa;--brass:#c39a5b;--brass2:#8a6431;--amber:#ffa53d;--ink:#1d140d;--bg:#110b07;--pad-b:env(safe-area-inset-bottom,0px);--pad-t:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -318,6 +317,7 @@ function paint(){
 }
 let tick=null;
 function sync(){
+  try{NATIVE&&NATIVE.keepAwake(!!T.running)}catch(e){}
   clearInterval(tick);if(T.running)tick=setInterval(paint,250);
   paint();audioFollow();fxRun();
 }
@@ -325,13 +325,14 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)paint()});
 
 /* ---------- extras ---------- */
 /* the link people receive: change APP_URL to the App Store / Google Play page once the app is listed */
-const APP_URL='https://cedarrockmedia.github.io/brain-on-brain-off/';
+const NATIVE=window.Android||null;
+const APP_URL=NATIVE?'https://play.google.com/store/apps/details?id=com.cedarrockmedia.brainonbrainoff':'https://cedarrockmedia.github.io/brain-on-brain-off/';
 const SHARE_TXT='Take the Maximum Mind Oath and switch your brain on. Try Brain On Brain Off, the study timer that lights up your brain while you focus.';
 $('shareMsg').textContent=SHARE_TXT;$('shareUrl').textContent=APP_URL;
 $('shX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(SHARE_TXT)+'&url='+encodeURIComponent(APP_URL);
 $('shFb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(APP_URL);
-if(navigator.share)$('shNative').hidden=false;
-$('shNative').onclick=()=>navigator.share({title:'Brain On Brain Off',text:SHARE_TXT,url:APP_URL}).catch(e=>{if(e.name!=='AbortError'){$('shNative').hidden=true;toast('Use Copy link instead')}});
+if(NATIVE||navigator.share)$('shNative').hidden=false;
+$('shNative').onclick=()=>NATIVE?NATIVE.share(SHARE_TXT+' '+APP_URL):navigator.share({title:'Brain On Brain Off',text:SHARE_TXT,url:APP_URL}).catch(e=>{if(e.name!=='AbortError'){$('shNative').hidden=true;toast('Use Copy link instead')}});
 $('shCopy').onclick=()=>navigator.clipboard.writeText(SHARE_TXT+' '+APP_URL).then(()=>toast('Link copied'),()=>toast('Press and hold the link above to copy it'));
 
 /* ---------- sheets & toast ---------- */
@@ -440,6 +441,10 @@ function frame(){
   raf=requestAnimationFrame(frame);
 }
 function fxRun(){cancelAnimationFrame(raf);const on=T.running&&!reduce&&page==='focus';if(on){sizeFx();raf=requestAnimationFrame(frame)}else{parts=[];synapses=[];cx.clearRect(0,0,W,H)}}
+
+/* Android back button: close a sheet, else return to Focus; false lets the app close */
+window.boboBack=()=>{const open=document.querySelector('.sheet.on');if(open){closeSheet(open.id);return true}
+  if(page!=='focus'&&S.agreed){go('focus');return true}return false};
 
 /* ---------- boot ---------- */
 drawMix();sync();go(S.agreed?'focus':'oath');

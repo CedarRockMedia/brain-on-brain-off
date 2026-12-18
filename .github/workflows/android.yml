@@ -1,0 +1,44 @@
+name: Android build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - 'index.html'
+      - 'img/**'
+      - 'snd/**'
+      - 'fonts/**'
+      - '.github/workflows/android.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+
+      - name: Copy the app's web files into the Android project
+        run: |
+          mkdir -p android/app/src/main/assets/www
+          cp -r index.html img snd fonts android/app/src/main/assets/www/
+
+      - name: Build release bundle (unsigned)
+        run: gradle -p android --no-daemon bundleRelease
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brain-on-brain-off-unsigned-aab
+          path: android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
