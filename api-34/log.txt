@@ -1,11 +1,14 @@
-12-18 22:54:23.860   520   551 I ActivityManager: Start proc 2781:com.google.android.webview:webview_service/u0a134 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
-12-18 22:54:24.742   520   549 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
-12-18 22:54:24.742   520   549 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
-12-18 22:54:24.742   520   549 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
-12-18 22:54:27.288  3050  3237 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
-12-18 22:54:27.472   520   551 I ActivityManager: Start proc 3300:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.cedarrockmedia.brainonbrainoff.test/org.chromium.content.app.SandboxedProcessService0:0}
-12-18 22:54:28.597   520   551 I ActivityManager: Start proc 3369:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
-12-18 22:54:29.069  3300  3300 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
-12-18 22:54:30.506  3369  3525 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
-12-18 22:54:34.163  2949  3674 W id.gms.unstable: Verification of void ik.<init>(org.chromium.net.impl.CronetUrlRequest) took 160.266ms (37.44 bytecodes/s) (1384B approximate peak alloc)
-12-18 22:54:53.002   520   934 I ActivityManager: Killing 3300:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 0): isolated not needed
+12-18 22:57:39.256   525   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-18 22:57:39.256   525   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-18 22:57:39.256   525   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-18 22:57:39.689  1807  2553 W chromium: [1218/225739.689134:WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-18 22:57:41.639   525   554 I ActivityManager: Start proc 2753:com.android.chrome/u0a150 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-18 22:57:43.165   525   554 I ActivityManager: Start proc 2904:com.google.android.webview:webview_service/u0a134 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-18 22:57:43.365   525   554 I ActivityManager: Start proc 2905:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.cedarrockmedia.brainonbrainoff.test/org.chromium.content.app.SandboxedProcessService0:0}
+12-18 22:57:43.936  2655  2941 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-18 22:57:43.951  2905  2905 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-18 22:57:45.849   525   554 I ActivityManager: Start proc 3201:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-18 22:57:48.124  3201  3320 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-18 22:57:51.002  1802  2369 W earchbox:search: Verification of void org.chromium.net.impl.CronetUrlRequestContext.<init>(hr) took 237.192ms (4258.14 bytecodes/s) (27720B approximate peak alloc)
+12-18 22:58:09.273   525  2439 I ActivityManager: Process com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 2905) has died: cch+5 CEM 
+12-18 22:58:09.274   525  2439 W ActivityManager: Scheduling restart of crashed service com.cedarrockmedia.brainonbrainoff.test/org.chromium.content.app.SandboxedProcessService0:0 in 1000ms for connection
