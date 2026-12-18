@@ -1,55 +1,55 @@
-12-18 23:06:13.502  1594  1627 I PackageManager.DexOptimizer: Running dexopt (dex2oat) on: /data/app/vmdl1418765229.tmp/base.apk pkg=com.cedarrockmedia.brainonbrainoff.test isa=x86 vmSafeMode=false debuggable=true target-filter=interpret-only oatDir = /data/app/vmdl1418765229.tmp/oat sharedLibraries=null
-12-18 23:06:14.239  1594  1627 V BackupManagerService: restoreAtInstall pkg=com.cedarrockmedia.brainonbrainoff.test token=1 restoreSet=0
-12-18 23:06:14.404  2659  2659 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-18 23:06:14.405  2659  2659 D AndroidRuntime: CheckJNI is OFF
-12-18 23:06:14.481  2659  2659 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-18 23:06:14.483  1594  1606 I ActivityManager: START u0 {flg=0x10000000 cmp=com.cedarrockmedia.brainonbrainoff.test/com.cedarrockmedia.brainonbrainoff.MainActivity} from uid 2000 on display 0
-12-18 23:06:14.485  2659  2659 D AndroidRuntime: Shutting down VM
-12-18 23:06:14.495  1594  1857 I ActivityManager: Start proc 2690:com.cedarrockmedia.brainonbrainoff.test/u0a62 for activity com.cedarrockmedia.brainonbrainoff.test/com.cedarrockmedia.brainonbrainoff.MainActivity
-12-18 23:06:14.561  2690  2690 W System  : ClassLoader referenced unknown path: /data/app/com.cedarrockmedia.brainonbrainoff.test-1/lib/x86
-12-18 23:06:14.662  2690  2690 V WebViewChromiumFactoryProvider: Binding Chromium to main looper Looper (main, tid 1) {4a41d19}
-12-18 23:06:14.663  2690  2690 I chromium: [INFO:library_loader_hooks.cc(143)] Chromium logging enabled: level = 0, default verbosity = 0
-12-18 23:06:14.676  2690  2690 I cr_BrowserStartup: Initializing chromium process, singleProcess=true
-12-18 23:06:14.778  2690  2690 I cr_DRP  : No DRP key due to exception:java.lang.ClassNotFoundException: com.android.webview.chromium.Drp
-12-18 23:06:15.115  1594  1622 I ActivityManager: Displayed com.cedarrockmedia.brainonbrainoff.test/com.cedarrockmedia.brainonbrainoff.MainActivity: +630ms
-12-18 23:06:15.141  1594  1622 I WindowManager: Destroying surface Surface(name=Starting com.cedarrockmedia.brainonbrainoff.test) called by com.android.server.wm.WindowStateAnimator.destroySurface:2014 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:881 com.android.server.wm.WindowState.destroyOrSaveSurface:2073 com.android.server.wm.AppWindowToken.destroySurfaces:363 com.android.server.wm.WindowStateAnimator.finishExit:565 com.android.server.wm.WindowStateAnimator.stepAnimationLocked:491 com.android.server.wm.WindowAnimator.updateWindowsLocked:303 com.android.server.wm.WindowAnimator.animateLocked:704 
-12-18 23:06:15.211  2690  2690 I BOBO    : page started https://appassets.androidplatform.net/assets/www/index.html
-12-18 23:06:15.239  2690  2690 I BOBO    : console WARNING: The key "viewport-fit" is not recognized and ignored. @5
-12-18 23:06:15.941  2690  2690 I BOBO    : page finished https://appassets.androidplatform.net/assets/www/index.html
-12-18 23:06:20.213  2690  2744 D ProfileInstaller: Installing profile for com.cedarrockmedia.brainonbrainoff.test
-12-18 23:06:39.893  2775  2775 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-18 23:06:39.895  2775  2775 D AndroidRuntime: CheckJNI is OFF
-12-18 23:06:39.945  2775  2775 D AndroidRuntime: Calling main entry com.android.commands.wm.Wm
-12-18 23:06:39.946  2775  2775 D AndroidRuntime: Shutting down VM
-12-18 23:06:39.951  2775  2783 I AndroidRuntime: NOTE: attach of thread 'Binder:2775_1' failed
-12-18 23:06:40.143  2784  2784 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-18 23:06:40.144  2784  2784 D AndroidRuntime: CheckJNI is OFF
-12-18 23:06:40.178  2784  2784 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-18 23:06:40.318  2784  2784 D AndroidRuntime: Shutting down VM
-12-18 23:06:47.298  2802  2802 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-18 23:06:47.301  2802  2802 D AndroidRuntime: CheckJNI is OFF
-12-18 23:06:47.355  2802  2802 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-18 23:06:49.933  2802  2802 D AndroidRuntime: Shutting down VM
-12-18 23:06:57.050  2824  2824 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-18 23:06:57.053  2824  2824 D AndroidRuntime: CheckJNI is OFF
-12-18 23:06:57.111  2824  2824 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-18 23:06:57.188  2824  2824 D AndroidRuntime: Shutting down VM
-12-18 23:07:04.245  2840  2840 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-18 23:07:04.247  2840  2840 D AndroidRuntime: CheckJNI is OFF
-12-18 23:07:04.312  2840  2840 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-18 23:07:04.395  2840  2840 D AndroidRuntime: Shutting down VM
-12-18 23:07:10.603  2858  2858 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-18 23:07:10.605  2858  2858 D AndroidRuntime: CheckJNI is OFF
-12-18 23:07:10.654  2858  2858 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-18 23:07:10.747  2858  2858 D AndroidRuntime: Shutting down VM
-12-18 23:07:16.528  2876  2876 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-18 23:07:16.529  2876  2876 D AndroidRuntime: CheckJNI is OFF
-12-18 23:07:16.569  2876  2876 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-18 23:07:16.635  2876  2876 D AndroidRuntime: Shutting down VM
-12-18 23:07:20.395  2891  2891 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-18 23:07:20.397  2891  2891 D AndroidRuntime: CheckJNI is OFF
-12-18 23:07:20.455  2891  2891 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-18 23:07:20.651  2891  2891 D AndroidRuntime: Shutting down VM
-12-18 23:07:21.565  2690  2690 I BOBOTEST: 0,66 {"lever":[752.125,1716],"sounds":[405.28125,1952.5],"share":[945.65625,1952.5]}
-12-18 23:07:22.616  2690  2690 I BOBOTEST: 0,66 {"lever":[752.125,1716],"sounds":[405.28125,1952.5],"share":[945.65625,1952.5]}
-12-18 23:07:23.681  2690  2690 I BOBOTEST: 0,66 {"lever":[752.125,1716],"sounds":[405.28125,1952.5],"share":[945.65625,1952.5]}
+12-18 23:10:49.059  1589  1621 I PackageManager.DexOptimizer: Running dexopt (dex2oat) on: /data/app/vmdl1743544077.tmp/base.apk pkg=com.cedarrockmedia.brainonbrainoff.test isa=x86 vmSafeMode=false debuggable=true target-filter=interpret-only oatDir = /data/app/vmdl1743544077.tmp/oat sharedLibraries=null
+12-18 23:10:49.368  1589  1621 V BackupManagerService: restoreAtInstall pkg=com.cedarrockmedia.brainonbrainoff.test token=1 restoreSet=0
+12-18 23:10:49.489  2586  2586 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 23:10:49.489  2586  2586 D AndroidRuntime: CheckJNI is OFF
+12-18 23:10:49.509  2586  2586 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-18 23:10:49.510  1589  2241 I ActivityManager: START u0 {flg=0x10000000 cmp=com.cedarrockmedia.brainonbrainoff.test/com.cedarrockmedia.brainonbrainoff.MainActivity} from uid 2000 on display 0
+12-18 23:10:49.512  2586  2586 D AndroidRuntime: Shutting down VM
+12-18 23:10:49.523  1589  1760 I ActivityManager: Start proc 2618:com.cedarrockmedia.brainonbrainoff.test/u0a62 for activity com.cedarrockmedia.brainonbrainoff.test/com.cedarrockmedia.brainonbrainoff.MainActivity
+12-18 23:10:49.561  2618  2618 W System  : ClassLoader referenced unknown path: /data/app/com.cedarrockmedia.brainonbrainoff.test-1/lib/x86
+12-18 23:10:49.606  2618  2618 V WebViewChromiumFactoryProvider: Binding Chromium to main looper Looper (main, tid 1) {3be2f63}
+12-18 23:10:49.609  2618  2618 I chromium: [INFO:library_loader_hooks.cc(143)] Chromium logging enabled: level = 0, default verbosity = 0
+12-18 23:10:49.616  2618  2618 I cr_BrowserStartup: Initializing chromium process, singleProcess=true
+12-18 23:10:49.652  2618  2618 I cr_DRP  : No DRP key due to exception:java.lang.ClassNotFoundException: com.android.webview.chromium.Drp
+12-18 23:10:49.673  2618  2618 I BOBO    : onCreate, restarted=false
+12-18 23:10:49.907  1589  1613 I ActivityManager: Displayed com.cedarrockmedia.brainonbrainoff.test/com.cedarrockmedia.brainonbrainoff.MainActivity: +394ms
+12-18 23:10:49.931  1589  1613 I WindowManager: Destroying surface Surface(name=Starting com.cedarrockmedia.brainonbrainoff.test) called by com.android.server.wm.WindowStateAnimator.destroySurface:2014 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:881 com.android.server.wm.WindowState.destroyOrSaveSurface:2073 com.android.server.wm.AppWindowToken.destroySurfaces:363 com.android.server.wm.WindowStateAnimator.finishExit:565 com.android.server.wm.WindowStateAnimator.stepAnimationLocked:491 com.android.server.wm.WindowAnimator.updateWindowsLocked:303 com.android.server.wm.WindowAnimator.animateLocked:704 
+12-18 23:10:50.011  2618  2618 I BOBO    : page started https://appassets.androidplatform.net/assets/www/index.html
+12-18 23:10:50.012  2618  2618 I BOBO    : console WARNING: The key "viewport-fit" is not recognized and ignored. @5
+12-18 23:10:50.239  2618  2618 I BOBO    : page finished https://appassets.androidplatform.net/assets/www/index.html
+12-18 23:10:55.381  2618  2680 D ProfileInstaller: Installing profile for com.cedarrockmedia.brainonbrainoff.test
+12-18 23:11:15.380  2765  2765 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 23:11:15.381  2765  2765 D AndroidRuntime: CheckJNI is OFF
+12-18 23:11:15.426  2765  2765 D AndroidRuntime: Calling main entry com.android.commands.wm.Wm
+12-18 23:11:15.431  2765  2765 D AndroidRuntime: Shutting down VM
+12-18 23:11:15.592  2775  2775 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 23:11:15.593  2775  2775 D AndroidRuntime: CheckJNI is OFF
+12-18 23:11:15.631  2775  2775 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-18 23:11:15.704  2775  2775 D AndroidRuntime: Shutting down VM
+12-18 23:11:22.426  2801  2801 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 23:11:22.427  2801  2801 D AndroidRuntime: CheckJNI is OFF
+12-18 23:11:22.479  2801  2801 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-18 23:11:25.099  2801  2801 D AndroidRuntime: Shutting down VM
+12-18 23:11:31.961  2821  2821 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 23:11:31.962  2821  2821 D AndroidRuntime: CheckJNI is OFF
+12-18 23:11:32.009  2821  2821 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-18 23:11:32.082  2821  2821 D AndroidRuntime: Shutting down VM
+12-18 23:11:39.082  2844  2844 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 23:11:39.083  2844  2844 D AndroidRuntime: CheckJNI is OFF
+12-18 23:11:39.118  2844  2844 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-18 23:11:39.210  2844  2844 D AndroidRuntime: Shutting down VM
+12-18 23:11:45.067  2864  2864 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 23:11:45.068  2864  2864 D AndroidRuntime: CheckJNI is OFF
+12-18 23:11:45.114  2864  2864 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-18 23:11:45.178  2864  2864 D AndroidRuntime: Shutting down VM
+12-18 23:11:50.890  2883  2883 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 23:11:50.891  2883  2883 D AndroidRuntime: CheckJNI is OFF
+12-18 23:11:50.935  2883  2883 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-18 23:11:51.026  2883  2883 D AndroidRuntime: Shutting down VM
+12-18 23:11:54.710  2899  2899 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 23:11:54.711  2899  2899 D AndroidRuntime: CheckJNI is OFF
+12-18 23:11:54.772  2899  2899 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-18 23:11:54.914  2899  2899 D AndroidRuntime: Shutting down VM
+12-18 23:11:54.656  2618  2618 I BOBOTEST: 0,66 {"sounds":[405.28125,1952.5],"share":[945.65625,1952.5]}
+12-18 23:11:55.715  2618  2618 I BOBOTEST: 0,66 {"lever":[752.125,1716],"sounds":[405.28125,1952.5],"share":[945.65625,1952.5]}
+12-18 23:11:56.775  2618  2618 I BOBOTEST: 0,66 {"lever":[752.125,1716],"sounds":[405.28125,1952.5],"share":[945.65625,1952.5]}
