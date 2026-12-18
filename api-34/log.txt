@@ -1,0 +1,42 @@
+12-18 22:42:18.883   525   555 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-18 22:42:18.883   525   555 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-18 22:42:18.892   525   555 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-18 22:42:20.885  1800  2614 W chromium: [1218/224220.885172:WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-18 22:42:21.724   525   557 I ActivityManager: Start proc 2692:com.google.android.webview:webview_service/u0a134 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-18 22:42:21.891  2517  2703 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-18 22:42:22.658  2517  2704 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.cedarrockmedia.brainonbrainoff.test/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-18 22:42:22.658  2517  2704 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-18 22:42:22.658  2517  2707 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.cedarrockmedia.brainonbrainoff.test/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-18 22:42:22.658  2517  2707 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-18 22:42:22.972   525  2073 I ActivityManager: Start proc 2762:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.cedarrockmedia.brainonbrainoff.test/org.chromium.content.app.SandboxedProcessService0:0}
+12-18 22:42:23.016  2762  2762 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-18 22:42:23.124   525   557 I ActivityManager: Start proc 2828:com.android.chrome/u0a149 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-18 22:42:24.589  2692  2692 W JobService: onNetworkChanged() not implemented in org.chromium.android_webview.services.AwVariationsSeedFetcher. Must override in a subclass.
+12-18 22:42:32.543   525   557 I ActivityManager: Start proc 3554:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-18 22:42:34.286  3554  3646 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-18 22:42:36.745  1798  2268 W earchbox:search: Verification of void org.chromium.net.impl.CronetUrlRequest.d() took 147.933ms (2528.17 bytecodes/s) (11504B approximate peak alloc)
+12-18 22:42:41.153  4240  4240 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 22:42:41.182  4240  4240 I AndroidRuntime: Using default boot image
+12-18 22:42:41.182  4240  4240 I AndroidRuntime: Leaving lock profiling enabled
+12-18 22:42:41.409  4240  4240 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-18 22:42:41.697  4240  4240 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-18 22:42:42.937  4240  4240 D AndroidRuntime: Shutting down VM
+12-18 22:42:52.670  4688  4688 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 22:42:52.678  4688  4688 I AndroidRuntime: Using default boot image
+12-18 22:42:52.678  4688  4688 I AndroidRuntime: Leaving lock profiling enabled
+12-18 22:42:52.811  4688  4688 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-18 22:42:52.901  4688  4688 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-18 22:42:54.027  4688  4688 D AndroidRuntime: Shutting down VM
+12-18 22:42:55.154  4756  4756 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 22:42:55.160  4756  4756 I AndroidRuntime: Using default boot image
+12-18 22:42:55.160  4756  4756 I AndroidRuntime: Leaving lock profiling enabled
+12-18 22:42:55.219  4756  4756 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-18 22:42:55.262  4756  4756 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-18 22:42:56.388  4756  4756 D AndroidRuntime: Shutting down VM
+12-18 22:42:57.543  4786  4786 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 22:42:57.548  4786  4786 I AndroidRuntime: Using default boot image
+12-18 22:42:57.548  4786  4786 I AndroidRuntime: Leaving lock profiling enabled
+12-18 22:42:57.616  4786  4786 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-18 22:42:57.663  4786  4786 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-18 22:42:58.716  4786  4786 D AndroidRuntime: Shutting down VM
+12-18 22:43:03.488   525  1857 I ActivityManager: Killing 2762:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 0): isolated not needed
