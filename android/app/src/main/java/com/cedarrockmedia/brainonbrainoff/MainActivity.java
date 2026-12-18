@@ -7,6 +7,9 @@ import android.content.pm.ApplicationInfo;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
@@ -106,8 +109,34 @@ public class MainActivity extends ComponentActivity {
             }
         });
 
+        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) startTestReporter();
+
         if (savedInstanceState != null) web.restoreState(savedInstanceState);
         else web.loadUrl(START);
+    }
+
+    /** Test builds only: log where the main buttons are on screen, for the automated emulator test. */
+    private void startTestReporter() {
+        final Handler h = new Handler(Looper.getMainLooper());
+        final String js = "(function(){var o={},d=window.devicePixelRatio||1,m={hold:'#hold',lever:'#lever',"
+                + "sounds:'.tabs button[data-p=sounds]',share:'.tabs button[data-p=share]'};"
+                + "for(var k in m){var e=document.querySelector(m[k]);if(!e)continue;var r=e.getBoundingClientRect();"
+                + "if(r.width)o[k]=[(r.left+r.width/2)*d,(r.top+r.height/2)*d]}return JSON.stringify(o)})()";
+        h.post(new Runnable() {
+            @Override
+            public void run() {
+                if (web == null) return;
+                final int[] at = new int[2];
+                web.getLocationOnScreen(at);
+                web.evaluateJavascript(js, v -> {
+                    if (v == null) return;
+                    String json = v.replace("\\\"", "\"");
+                    if (json.length() > 1 && json.charAt(0) == '"') json = json.substring(1, json.length() - 1);
+                    Log.i("BOBOTEST", at[0] + "," + at[1] + " " + json);
+                });
+                h.postDelayed(this, 1000);
+            }
+        });
     }
 
     private void openExternal(Uri uri) {

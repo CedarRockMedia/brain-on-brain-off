@@ -43,30 +43,15 @@ jobs:
           mkdir -p $OUT
           PKG=com.cedarrockmedia.brainonbrainoff.test
           shot(){ adb exec-out screencap -p > $OUT/$1.png; }
-          pip_ok=$(python3 -c "import websocket" 2>/dev/null && echo y)
-          [ -z "$pip_ok" ] && pip3 install -q websocket-client
-          find_center(){ python3 - "$1" 2>>$OUT/find-errors.txt <<'PY'
-          import json,re,subprocess,sys,urllib.request,websocket
-          sel=sys.argv[1]
-          out=subprocess.run(['adb','shell','pidof','com.cedarrockmedia.brainonbrainoff.test'],capture_output=True,text=True).stdout.split()
-          if not out: out=[l.split()[1] for l in subprocess.run(['adb','shell','ps'],capture_output=True,text=True).stdout.splitlines() if l.strip().endswith('com.cedarrockmedia.brainonbrainoff.test')]
-          pid=out[0]
-          subprocess.run(['adb','forward','tcp:9222','localabstract:webview_devtools_remote_'+pid],capture_output=True)
-          tabs=json.load(urllib.request.urlopen('http://127.0.0.1:9222/json'))
-          sys.stderr.write('pid %s pages %s\n'%(pid,[t.get('url') for t in tabs]))
-          ws=websocket.create_connection([t for t in tabs if 'appassets' in t.get('url','')][0]['webSocketDebuggerUrl'],suppress_origin=True)
-          js="(function(){var e=document.querySelector(%s);if(!e)return'';var r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2,window.devicePixelRatio].join(' ')})()"%json.dumps(sel)
-          ws.send(json.dumps({'id':1,'method':'Runtime.evaluate','params':{'expression':js,'returnByValue':True}}))
-          v=json.loads(ws.recv())['result']['result'].get('value','')
-          if not v: sys.exit()
-          x,y,dpr=map(float,v.split())
-          subprocess.run(['adb','shell','uiautomator','dump','/sdcard/ui.xml'],capture_output=True)
-          xml=subprocess.run(['adb','shell','cat','/sdcard/ui.xml'],capture_output=True,text=True).stdout
-          m=re.search(r'class="android.webkit.WebView"[^>]*bounds="\[(\d+),(\d+)\]',xml)
-          ox,oy=(int(m.group(1)),int(m.group(2))) if m else (0,0)
-          print(int(ox+x*dpr),int(oy+y*dpr))
-          PY
-          }
+          find_center(){ sleep 2; adb logcat -d -s BOBOTEST:I | grep BOBOTEST | tail -1 | python3 -c "
+          import sys,json,re
+          line=sys.stdin.read().strip()
+          m=re.search(r'BOBOTEST\s*:\s*(-?\d+),(-?\d+) (.*)',line)
+          if not m: sys.exit()
+          ox,oy,d=int(m.group(1)),int(m.group(2)),json.loads(m.group(3))
+          p=d.get(sys.argv[1])
+          if p: print(int(ox+p[0]),int(oy+p[1]))
+          " "$1" 2>>$OUT/find-errors.txt; }
           adb shell getprop ro.build.version.release > $OUT/android-version.txt
           adb shell dumpsys package com.google.android.webview | grep -m1 versionName >> $OUT/android-version.txt || true
           adb shell dumpsys package com.android.webview | grep -m1 versionName >> $OUT/android-version.txt || true
@@ -76,14 +61,14 @@ jobs:
           sleep 12; shot 1-start
           read W H < <(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | tr x ' ')
           adb shell input tap $((W/2)) $((H/2)); sleep 4; shot 2-after-tap
-          P=$(find_center "#hold"); echo "oath button: $P" >> $OUT/steps.txt
+          P=$(find_center hold); echo "oath button: $P" >> $OUT/steps.txt
           [ -z "$P" ] && P="$((W/2)) $((H*80/100))"
           set -- $P; adb shell input swipe $1 $2 $1 $2 2500; sleep 4; shot 3-after-oath
-          L=$(find_center "#lever"); echo "lever: $L" >> $OUT/steps.txt
+          L=$(find_center lever); echo "lever: $L" >> $OUT/steps.txt
           if [ -n "$L" ]; then set -- $L; adb shell input tap $1 $2; sleep 6; shot 4-brain-on; adb shell input tap $1 $2; sleep 3; shot 5-brain-off; fi
-          S=$(find_center ".tabs button[data-p=sounds]")
+          S=$(find_center sounds)
           if [ -n "$S" ]; then set -- $S; adb shell input tap $1 $2; sleep 3; shot 6-sounds; fi
-          H2=$(find_center ".tabs button[data-p=share]"); if [ -n "$H2" ]; then set -- $H2; adb shell input tap $1 $2; sleep 3; shot 6b-share; fi
+          H2=$(find_center share); if [ -n "$H2" ]; then set -- $H2; adb shell input tap $1 $2; sleep 3; shot 6b-share; fi
           adb shell input keyevent KEYCODE_BACK; sleep 2; shot 7-back-returns-to-focus
           adb logcat -d | grep -i -E "chromium|console|Uncaught|AndroidRuntime|FATAL" > $OUT/log.txt || true
           true
