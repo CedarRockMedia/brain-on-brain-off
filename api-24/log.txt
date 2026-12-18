@@ -1,57 +1,57 @@
-12-18 22:53:52.641  2598  2598 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-18 22:53:52.642  2598  2598 D AndroidRuntime: CheckJNI is OFF
-12-18 22:53:52.667  2598  2598 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-18 22:53:52.673  2598  2598 D AndroidRuntime: Shutting down VM
-12-18 22:53:52.838  2632  2632 V WebViewChromiumFactoryProvider: Binding Chromium to main looper Looper (main, tid 1) {4f15139}
-12-18 22:53:52.838  2632  2632 I chromium: [INFO:library_loader_hooks.cc(143)] Chromium logging enabled: level = 0, default verbosity = 0
-12-18 22:53:52.850  2632  2632 I cr_BrowserStartup: Initializing chromium process, singleProcess=true
-12-18 22:53:52.887  2632  2632 I cr_DRP  : No DRP key due to exception:java.lang.ClassNotFoundException: com.android.webview.chromium.Drp
-12-18 22:53:53.240  2632  2632 I chromium: [INFO:CONSOLE(5)] "The key "viewport-fit" is not recognized and ignored.", source: https://appassets.androidplatform.net/assets/www/index.html (5)
-12-18 22:54:05.572  2770  2770 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-18 22:54:05.573  2770  2770 D AndroidRuntime: CheckJNI is OFF
-12-18 22:54:05.608  2770  2770 D AndroidRuntime: Calling main entry com.android.commands.wm.Wm
-12-18 22:54:05.609  2770  2770 D AndroidRuntime: Shutting down VM
-12-18 22:54:05.905  2779  2779 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-18 22:54:05.910  2779  2779 D AndroidRuntime: CheckJNI is OFF
-12-18 22:54:05.951  2779  2779 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-18 22:54:06.063  2779  2779 D AndroidRuntime: Shutting down VM
-12-18 22:54:11.435  2797  2797 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-18 22:54:11.436  2797  2797 D AndroidRuntime: CheckJNI is OFF
-12-18 22:54:11.564  2797  2797 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-18 22:54:12.808  2797  2797 D AndroidRuntime: Shutting down VM
-12-18 22:54:13.026  2812  2812 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-18 22:54:13.027  2812  2812 D AndroidRuntime: CheckJNI is OFF
-12-18 22:54:13.097  2812  2812 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-18 22:54:15.664  2812  2812 D AndroidRuntime: Shutting down VM
-12-18 22:54:21.005  2831  2831 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-18 22:54:21.006  2831  2831 D AndroidRuntime: CheckJNI is OFF
-12-18 22:54:21.056  2831  2831 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-18 22:54:22.308  2831  2831 D AndroidRuntime: Shutting down VM
-12-18 22:54:22.590  2844  2844 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-18 22:54:22.592  2844  2844 D AndroidRuntime: CheckJNI is OFF
-12-18 22:54:22.635  2844  2844 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-18 22:54:22.751  2844  2844 D AndroidRuntime: Shutting down VM
-12-18 22:54:29.817  2870  2870 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-18 22:54:29.818  2870  2870 D AndroidRuntime: CheckJNI is OFF
-12-18 22:54:29.873  2870  2870 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-18 22:54:29.968  2870  2870 D AndroidRuntime: Shutting down VM
-12-18 22:54:34.373  2887  2887 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-18 22:54:34.374  2887  2887 D AndroidRuntime: CheckJNI is OFF
-12-18 22:54:34.438  2887  2887 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-18 22:54:35.635  2887  2887 D AndroidRuntime: Shutting down VM
-12-18 22:54:35.900  2901  2901 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-18 22:54:35.901  2901  2901 D AndroidRuntime: CheckJNI is OFF
-12-18 22:54:35.974  2901  2901 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-18 22:54:36.039  2901  2901 D AndroidRuntime: Shutting down VM
-12-18 22:54:40.030  2919  2919 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-18 22:54:40.031  2919  2919 D AndroidRuntime: CheckJNI is OFF
-12-18 22:54:40.105  2919  2919 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-18 22:54:41.603  2919  2919 D AndroidRuntime: Shutting down VM
-12-18 22:54:41.910  2932  2932 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-18 22:54:41.911  2932  2932 D AndroidRuntime: CheckJNI is OFF
-12-18 22:54:41.989  2932  2932 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-18 22:54:42.064  2932  2932 D AndroidRuntime: Shutting down VM
-12-18 22:54:45.764  2947  2947 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-18 22:54:45.765  2947  2947 D AndroidRuntime: CheckJNI is OFF
-12-18 22:54:45.853  2947  2947 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-18 22:54:46.046  2947  2947 D AndroidRuntime: Shutting down VM
+12-18 22:56:59.087  2590  2590 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 22:56:59.088  2590  2590 D AndroidRuntime: CheckJNI is OFF
+12-18 22:56:59.110  2590  2590 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-18 22:56:59.115  2590  2590 D AndroidRuntime: Shutting down VM
+12-18 22:56:59.210  2622  2622 V WebViewChromiumFactoryProvider: Binding Chromium to main looper Looper (main, tid 1) {4580815}
+12-18 22:56:59.210  2622  2622 I chromium: [INFO:library_loader_hooks.cc(143)] Chromium logging enabled: level = 0, default verbosity = 0
+12-18 22:56:59.227  2622  2622 I cr_BrowserStartup: Initializing chromium process, singleProcess=true
+12-18 22:56:59.266  2622  2622 I cr_DRP  : No DRP key due to exception:java.lang.ClassNotFoundException: com.android.webview.chromium.Drp
+12-18 22:56:59.628  2622  2622 I chromium: [INFO:CONSOLE(5)] "The key "viewport-fit" is not recognized and ignored.", source: https://appassets.androidplatform.net/assets/www/index.html (5)
+12-18 22:57:11.841  2690  2690 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 22:57:11.841  2690  2690 D AndroidRuntime: CheckJNI is OFF
+12-18 22:57:11.881  2690  2690 D AndroidRuntime: Calling main entry com.android.commands.wm.Wm
+12-18 22:57:11.885  2690  2690 D AndroidRuntime: Shutting down VM
+12-18 22:57:12.067  2701  2701 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 22:57:12.068  2701  2701 D AndroidRuntime: CheckJNI is OFF
+12-18 22:57:12.098  2701  2701 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-18 22:57:12.198  2701  2701 D AndroidRuntime: Shutting down VM
+12-18 22:57:17.225  2725  2725 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 22:57:17.228  2725  2725 D AndroidRuntime: CheckJNI is OFF
+12-18 22:57:17.358  2725  2725 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-18 22:57:18.591  2725  2725 D AndroidRuntime: Shutting down VM
+12-18 22:57:18.801  2811  2811 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 22:57:18.802  2811  2811 D AndroidRuntime: CheckJNI is OFF
+12-18 22:57:18.842  2811  2811 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-18 22:57:21.424  2811  2811 D AndroidRuntime: Shutting down VM
+12-18 22:57:26.569  2829  2829 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 22:57:26.570  2829  2829 D AndroidRuntime: CheckJNI is OFF
+12-18 22:57:26.615  2829  2829 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-18 22:57:27.847  2829  2829 D AndroidRuntime: Shutting down VM
+12-18 22:57:28.028  2843  2843 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 22:57:28.030  2843  2843 D AndroidRuntime: CheckJNI is OFF
+12-18 22:57:28.074  2843  2843 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-18 22:57:28.173  2843  2843 D AndroidRuntime: Shutting down VM
+12-18 22:57:35.076  2861  2861 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 22:57:35.078  2861  2861 D AndroidRuntime: CheckJNI is OFF
+12-18 22:57:35.122  2861  2861 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-18 22:57:35.214  2861  2861 D AndroidRuntime: Shutting down VM
+12-18 22:57:39.576  2878  2878 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 22:57:39.577  2878  2878 D AndroidRuntime: CheckJNI is OFF
+12-18 22:57:39.634  2878  2878 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-18 22:57:40.828  2878  2878 D AndroidRuntime: Shutting down VM
+12-18 22:57:41.072  2891  2891 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 22:57:41.073  2891  2891 D AndroidRuntime: CheckJNI is OFF
+12-18 22:57:41.102  2891  2891 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-18 22:57:41.160  2891  2891 D AndroidRuntime: Shutting down VM
+12-18 22:57:45.031  2908  2908 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 22:57:45.032  2908  2908 D AndroidRuntime: CheckJNI is OFF
+12-18 22:57:45.081  2908  2908 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-18 22:57:46.639  2908  2908 D AndroidRuntime: Shutting down VM
+12-18 22:57:46.906  2921  2921 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 22:57:46.908  2921  2921 D AndroidRuntime: CheckJNI is OFF
+12-18 22:57:46.971  2921  2921 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-18 22:57:47.040  2921  2921 D AndroidRuntime: Shutting down VM
+12-18 22:57:50.750  2943  2943 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 22:57:50.751  2943  2943 D AndroidRuntime: CheckJNI is OFF
+12-18 22:57:50.793  2943  2943 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-18 22:57:50.955  2943  2943 D AndroidRuntime: Shutting down VM
