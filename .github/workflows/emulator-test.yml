@@ -1,0 +1,100 @@
+name: Emulator test
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Android build"]
+    types: [completed]
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - api: 24
+            arch: x86
+            target: default
+          - api: 34
+            arch: x86_64
+            target: google_apis
+    steps:
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Get the latest test app
+        run: |
+          git clone -q --depth 1 -b builds "https://github.com/${GITHUB_REPOSITORY}.git" /tmp/b
+          cp /tmp/b/brain-on-brain-off-test.apk app.apk
+
+      - name: Write the test steps
+        run: |
+          cat > run-test.sh <<'SH'
+          set -x
+          OUT=shots
+          mkdir -p $OUT
+          PKG=com.cedarrockmedia.brainonbrainoff.test
+          shot(){ adb exec-out screencap -p > $OUT/$1.png; }
+          find_center(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml > ui.xml; python3 - "$1" <<'PY'
+          import re,sys
+          x=open('ui.xml',encoding='utf-8',errors='ignore').read()
+          for n in re.finditer(r'<node [^>]*>',x):
+              t=n.group(0)
+              if sys.argv[1].lower() in t.lower():
+                  b=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',t)
+                  if b:
+                      a,c,d,e=map(int,b.groups());print((a+d)//2,(c+e)//2);break
+          PY
+          }
+          adb shell getprop ro.build.version.release > $OUT/android-version.txt
+          adb shell dumpsys package com.google.android.webview | grep -m1 versionName >> $OUT/android-version.txt || true
+          adb shell dumpsys package com.android.webview | grep -m1 versionName >> $OUT/android-version.txt || true
+          adb logcat -c
+          adb install -r app.apk > $OUT/install.txt 2>&1
+          adb shell am start -n $PKG/com.cedarrockmedia.brainonbrainoff.MainActivity
+          sleep 12; shot 1-start
+          read W H < <(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | tr x ' ')
+          adb shell input tap $((W/2)) $((H/2)); sleep 4; shot 2-after-tap
+          P=$(find_center "take the oath"); echo "oath button: $P" >> $OUT/steps.txt
+          [ -z "$P" ] && P="$((W/2)) $((H*80/100))"
+          set -- $P; adb shell input swipe $1 $2 $1 $2 2500; sleep 4; shot 3-after-oath
+          L=$(find_center "Brain lever"); echo "lever: $L" >> $OUT/steps.txt
+          if [ -n "$L" ]; then set -- $L; adb shell input tap $1 $2; sleep 6; shot 4-brain-on; adb shell input tap $1 $2; sleep 3; shot 5-brain-off; fi
+          S=$(find_center "content-desc=\"Sounds\"" ); [ -z "$S" ] && S=$(find_center "Sounds")
+          if [ -n "$S" ]; then set -- $S; adb shell input tap $1 $2; sleep 3; shot 6-sounds; fi
+          adb shell input keyevent KEYCODE_BACK; sleep 2; shot 7-after-back
+          adb logcat -d | grep -i -E "chromium|console|Uncaught|AndroidRuntime|FATAL" > $OUT/log.txt || true
+          true
+          SH
+          chmod +x run-test.sh
+
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: ${{ matrix.arch }}
+          target: ${{ matrix.target }}
+          profile: pixel_3a
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash ./run-test.sh
+
+      - name: Save screenshots on the emulator-results branch
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cd /tmp/r
+          git init -q -b emulator-results
+          git config user.name "Cedar Rock Media build"
+          git config user.email "david@cedarrockmedia.com"
+          git fetch -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" emulator-results && git reset -q --hard FETCH_HEAD || true
+          rm -rf api-${{ matrix.api }} && mkdir api-${{ matrix.api }}
+          cp -r "$GITHUB_WORKSPACE"/shots/* api-${{ matrix.api }}/ 2>/dev/null || echo "no screenshots" > api-${{ matrix.api }}/none.txt
+          git add -A && git commit -qm "Emulator test, Android API ${{ matrix.api }}" || exit 0
+          for i in 1 2 3; do git push "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" emulator-results && break; git fetch -q "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" emulator-results && git rebase -q FETCH_HEAD; done
