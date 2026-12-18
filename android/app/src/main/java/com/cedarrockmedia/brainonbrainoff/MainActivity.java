@@ -11,7 +11,11 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 import android.view.WindowManager;
+import android.graphics.Bitmap;
+import android.webkit.ConsoleMessage;
 import android.webkit.JavascriptInterface;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -39,6 +43,7 @@ public class MainActivity extends ComponentActivity {
     private static final int DARK = 0xFF140D08;
 
     private WebView web;
+    private boolean DEBUG;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -46,8 +51,9 @@ public class MainActivity extends ComponentActivity {
         EdgeToEdge.enable(this, SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT));
         super.onCreate(savedInstanceState);
 
-        // Test builds only: let the automated emulator test look inside the page.
-        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
+        // Test builds only: extra logging for the automated emulator test.
+        DEBUG = (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        if (DEBUG) WebView.setWebContentsDebuggingEnabled(true);
 
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(DARK);
@@ -86,10 +92,33 @@ public class MainActivity extends ComponentActivity {
             }
 
             @Override
+            public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                if (DEBUG) Log.i("BOBO", "page started " + url);
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                if (DEBUG) Log.i("BOBO", "page finished " + url);
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                if (DEBUG) Log.w("BOBO", "load error " + request.getUrl() + " " + error.getErrorCode() + " " + error.getDescription());
+            }
+
+            @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 if (HOST.equals(uri.getHost())) return false;
                 openExternal(uri);
+                return true;
+            }
+        });
+
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onConsoleMessage(ConsoleMessage m) {
+                if (DEBUG) Log.i("BOBO", "console " + m.messageLevel() + ": " + m.message() + " @" + m.lineNumber());
                 return true;
             }
         });
@@ -109,7 +138,7 @@ public class MainActivity extends ComponentActivity {
             }
         });
 
-        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) startTestReporter();
+        if (DEBUG) startTestReporter();
 
         if (savedInstanceState != null) web.restoreState(savedInstanceState);
         else web.loadUrl(START);

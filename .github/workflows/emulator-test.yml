@@ -58,7 +58,7 @@ jobs:
           adb logcat -c
           adb install -r app.apk > $OUT/install.txt 2>&1
           adb shell am start -n $PKG/com.cedarrockmedia.brainonbrainoff.MainActivity
-          sleep 12; shot 1-start
+          sleep 25; shot 1-start
           read W H < <(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | tr x ' ')
           adb shell input tap $((W/2)) $((H/2)); sleep 4; shot 2-after-tap
           P=$(find_center hold); echo "oath button: $P" >> $OUT/steps.txt
@@ -70,7 +70,7 @@ jobs:
           if [ -n "$S" ]; then set -- $S; adb shell input tap $1 $2; sleep 3; shot 6-sounds; fi
           H2=$(find_center share); if [ -n "$H2" ]; then set -- $H2; adb shell input tap $1 $2; sleep 3; shot 6b-share; fi
           adb shell input keyevent KEYCODE_BACK; sleep 2; shot 7-back-returns-to-focus
-          adb logcat -d | grep -i -E "chromium|console|Uncaught|AndroidRuntime|FATAL" > $OUT/log.txt || true
+          adb logcat -d | grep -i -E "BOBO|chromium|console|Uncaught|AndroidRuntime|FATAL|cedarrock" | grep -v "BOBOTEST" > $OUT/log.txt; adb logcat -d -s BOBOTEST:I | tail -3 >> $OUT/log.txt || true
           true
           SH
           chmod +x run-test.sh
