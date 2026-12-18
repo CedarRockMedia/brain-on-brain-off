@@ -45,7 +45,7 @@ jobs:
           shot(){ adb exec-out screencap -p > $OUT/$1.png; }
           pip_ok=$(python3 -c "import websocket" 2>/dev/null && echo y)
           [ -z "$pip_ok" ] && pip3 install -q websocket-client
-          find_center(){ python3 - "$1" <<'PY'
+          find_center(){ python3 - "$1" 2>>$OUT/find-errors.txt <<'PY'
           import json,re,subprocess,sys,urllib.request,websocket
           sel=sys.argv[1]
           out=subprocess.run(['adb','shell','pidof','com.cedarrockmedia.brainonbrainoff.test'],capture_output=True,text=True).stdout.split()
@@ -53,6 +53,7 @@ jobs:
           pid=out[0]
           subprocess.run(['adb','forward','tcp:9222','localabstract:webview_devtools_remote_'+pid],capture_output=True)
           tabs=json.load(urllib.request.urlopen('http://127.0.0.1:9222/json'))
+          sys.stderr.write('pid %s pages %s\n'%(pid,[t.get('url') for t in tabs]))
           ws=websocket.create_connection([t for t in tabs if 'appassets' in t.get('url','')][0]['webSocketDebuggerUrl'],suppress_origin=True)
           js="(function(){var e=document.querySelector(%s);if(!e)return'';var r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2,window.devicePixelRatio].join(' ')})()"%json.dumps(sel)
           ws.send(json.dumps({'id':1,'method':'Runtime.evaluate','params':{'expression':js,'returnByValue':True}}))
