@@ -140,8 +140,10 @@ public class MainActivity extends ComponentActivity {
 
         if (DEBUG) startTestReporter();
 
-        if (savedInstanceState != null) web.restoreState(savedInstanceState);
-        else web.loadUrl(START);
+        // Always load fresh: the page keeps its own saved state (oath, clock, sounds),
+        // and restoring an old WebView session can leave a blank screen.
+        if (DEBUG) Log.i("BOBO", "onCreate, restarted=" + (savedInstanceState != null));
+        web.loadUrl(START);
     }
 
     /** Test builds only: log where the main buttons are on screen, for the automated emulator test. */
@@ -173,12 +175,6 @@ public class MainActivity extends ComponentActivity {
             startActivity(new Intent(Intent.ACTION_VIEW, uri));
         } catch (ActivityNotFoundException ignored) {
         }
-    }
-
-    @Override
-    protected void onSaveInstanceState(Bundle outState) {
-        super.onSaveInstanceState(outState);
-        web.saveState(outState);
     }
 
     @Override
