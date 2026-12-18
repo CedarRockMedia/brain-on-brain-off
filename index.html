@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brain On Brain Off</title>
+<meta name="claude:search" content="Brain On Brain Off is a steampunk study timer. You take the Maximum Mind Oath and throw a brass lever to light up a brain in a glass bell jar while a nixie-tube clock counts your study time. Generated ambient sounds such as rain, fireplace, brown noise and binaural beats play while you focus. Similar to a focus timer app.">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nixie+One&family=Oswald:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--gold:#ecdcaa;--brass:#c39a5b;--brass2:#8a6431;--amber:#ffa53d;--ink:#1d140d;--bg:#110b07;--pad-b:env(safe-area-inset-bottom,0px);--pad-t:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--gold);font:600 17px/1.4 "Cormorant Garamond",Cochin,Georgia,serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
+.lbl{font:500 12px/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#cdb98a}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#app{position:relative;height:100%;max-width:500px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;background:#140d08 url(img/bg.jpg) center/cover;box-shadow:0 0 80px #000}
+#app::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 34%,transparent 0,#0a0604cc 70%);pointer-events:none;transition:background 1.2s}
+#app.lit::before{background:radial-gradient(90% 55% at 50% 30%,#ff9a3d22 0,transparent 55%),radial-gradient(120% 70% at 50% 34%,transparent 0,#0a0604bb 72%)}
+.page{position:relative;flex:1;display:none;flex-direction:column;overflow:hidden;padding:calc(10px + var(--pad-t)) 16px 8px}
+.page.on{display:flex}
+.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
+h2.title{margin:4px 0 12px;font-size:30px;font-weight:600;text-align:center;letter-spacing:.02em}
+.brassbox{background:linear-gradient(#2b1f15,#1c140d);border:1px solid #000;border-radius:14px;box-shadow:inset 0 0 0 2px var(--brass2),inset 0 0 0 3px #e8c78655,0 6px 18px #0009}
+</style>
+<div id="app">
+
+<style>
+#splash{position:absolute;inset:0;z-index:20;background:url(img/splash.jpg) center/contain no-repeat,url(img/bg.jpg) center/cover;transition:opacity .7s;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(28px + var(--pad-b))}
+#splash.gone{opacity:0;pointer-events:none}
+#splash .lbl{animation:blink 1.8s infinite}
+@keyframes blink{50%{opacity:.25}}
+</style>
+<div id="splash" role="button" tabindex="0" aria-label="Brain On Brain Off. Tap to begin"><span class="lbl">Tap to begin</span></div>
+
+<style>
+#oath{justify-content:center;align-items:center;gap:18px}
+#oath .scrollpl{max-width:430px;background:url(img/plaque.webp) center/100% 100%;padding:clamp(22px,6vw,34px);font-size:clamp(16.5px,4.4vw,20px);line-height:1.38;text-align:justify;hyphens:auto;text-shadow:0 1px 2px #000}
+#oath .scrollpl p{margin:0}
+#oath h2{margin:0;font-size:clamp(24px,7vw,32px);text-transform:uppercase;letter-spacing:.04em}
+.hold{position:relative;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#4a3524,#1e150d 70%);box-shadow:0 0 0 3px var(--brass2),0 0 0 5px #000,0 10px 24px #000;touch-action:none}
+.hold svg{position:absolute;inset:-8px;width:148px;height:148px;transform:rotate(-90deg)}
+.hold circle{fill:none;stroke:var(--amber);stroke-width:5;stroke-linecap:round;stroke-dasharray:440;stroke-dashoffset:440;filter:drop-shadow(0 0 6px var(--amber))}
+.hold span{font-size:19px;text-transform:uppercase;text-align:center;line-height:1.05;letter-spacing:.04em}
+#oath small{opacity:.75;font-size:15px;text-align:center;max-width:320px}
+</style>
+<section class="page" id="oath">
+<h2>Maximum Mind Oath</h2>
+<div class="scrollpl"><p>I understand that I have been entrusted with the most powerful, highly sophisticated personal computer the world has ever seen, my own brain. I accept the responsibility to develop this gift to the outer limits of my potential. Distractions are everywhere: parties, ballgames, movies, television and social networking - all excuses to procrastinate and avoid this all-important assignment. I am the only one with the ability to develop this gift and build for my future. It's the only smart thing to do.</p></div>
+<button class="hold" id="hold" aria-label="Press and hold to take the oath"><svg viewBox="0 0 148 148"><circle cx="74" cy="74" r="70" id="holdRing"/></svg><span>I<br>Agree</span></button>
+<small id="holdHint">Press and hold to take the oath</small>
+</section>
+
+<style>
+#focus{padding-bottom:4px;gap:6px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{margin:2px 0 0;padding:6px 18px;font-size:clamp(20px,6vw,26px);font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:var(--gold);text-shadow:0 2px 3px #000;border:1px solid var(--brass2);border-radius:4px;box-shadow:inset 0 0 0 3px #1a120b,inset 0 0 0 4px #e8c78655,0 4px 10px #000a;background:linear-gradient(#2b1f15,#1a120b)}
+.logo span{color:var(--brass)}
+.chip{display:flex;align-items:center;gap:6px;padding:7px 12px;min-height:40px;border-radius:20px;font:500 14px Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:#0007;box-shadow:inset 0 0 0 1px var(--brass2)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;gap:4px;border-radius:14px;background:#0008;box-shadow:inset 0 0 0 1px var(--brass2)}
+.seg button{min-height:40px;border-radius:10px;font:500 14px Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#cdb98a;transition:background .25s,color .25s}
+.seg button[aria-pressed=true]{background:linear-gradient(#e6c584,#a87c3f);color:#1d140d;box-shadow:0 2px 6px #000a,inset 0 1px #fff8}
+.seg button:disabled{opacity:.45}
+.stage{position:relative;flex:1;min-height:0;display:grid;place-items:center}
+.ring{position:absolute;width:min(92%,52vh,400px);aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-52%)}
+.ring circle{fill:none;stroke-width:5}
+.ring .tr{stroke:#00000066}
+.ring .pg{stroke:url(#brassG);stroke-linecap:round;transition:stroke-dashoffset .5s linear;filter:drop-shadow(0 0 5px #ffa53d88)}
+.ring .tk{stroke:#c39a5b55;stroke-width:9;stroke-dasharray:1.5 17.2}
+.jar{position:relative;height:min(100%,46vh,420px);aspect-ratio:834/1044;cursor:pointer}
+.jar img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 1.1s}
+.jar .lit{opacity:0}
+#app.lit .jar .lit{opacity:1}
+#app.lit .jar .dim{opacity:0}
+.jar canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+.jar .halo{position:absolute;left:8%;right:8%;top:4%;height:62%;border-radius:50%;background:radial-gradient(#ff9b5a55,#ff9b5a11 55%,transparent 70%);opacity:0;transition:opacity 1.2s;pointer-events:none}
+#app.lit .jar .halo{opacity:1;animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55;transform:scale(.97)}}
+#app.rest .jar .dim{filter:saturate(.6) brightness(.85)}
+</style>
+<section class="page" id="focus">
+<div class="top" style="justify-content:center"><h1 class="logo">Brain On <span>·</span> Brain Off</h1></div>
+<div class="stage">
+<svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="brassG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd38a"/><stop offset=".5" stop-color="#ffa53d"/><stop offset="1" stop-color="#b9772c"/></linearGradient></defs><circle class="tk" cx="100" cy="100" r="93"/><circle class="tr" cx="100" cy="100" r="86"/><circle class="pg" id="prog" cx="100" cy="100" r="86" transform="rotate(-90 100 100)" stroke-dasharray="540.35" stroke-dashoffset="540.35"/></svg>
+<div class="jar" id="jar" role="button" tabindex="0" aria-label="Brain jar: tap to switch the brain on or off"><div class="halo"></div><img class="dim" src="img/off.webp" alt=""><img class="lit" src="img/on.webp" alt=""><canvas id="fx"></canvas></div>
+</div>
+
+<style>
+.nixie{display:flex;justify-content:center;align-items:center;gap:3px;padding:10px 14px;margin:0 auto;width:fit-content;border-radius:12px}
+.tube{position:relative;width:clamp(30px,9vw,40px);height:clamp(52px,15vw,66px);border-radius:16px 16px 6px 6px;background:radial-gradient(120% 80% at 50% 20%,#3a2a20,#120b07 70%);box-shadow:inset 0 0 0 1px #6b4c2a,inset 0 -6px 10px #000,0 2px 4px #000;display:grid;place-items:center;overflow:hidden}
+.tube::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 4px,#ffffff08 4px 5px),repeating-linear-gradient(0deg,transparent 0 4px,#ffffff08 4px 5px);pointer-events:none}
+.tube::after{content:"";position:absolute;left:18%;top:6%;width:22%;height:40%;border-radius:50%;background:linear-gradient(#ffffff22,transparent);pointer-events:none}
+.tube span{font:clamp(36px,11vw,48px)/1 "Nixie One",Oswald,sans-serif;color:#ffb35c;text-shadow:0 0 4px #ff7a1a,0 0 12px #ff5e0099,0 0 22px #ff5e0055;transition:color .3s,text-shadow .3s}
+.colon{display:flex;flex-direction:column;gap:12px;padding:0 1px}
+.colon i{width:6px;height:6px;border-radius:50%;background:#ffb35c;box-shadow:0 0 6px #ff7a1a}
+#app:not(.lit) .tube span{color:#7d5a3c;text-shadow:0 0 3px #ff6a0033}
+#app:not(.lit) .colon i{background:#6b4c32;box-shadow:none}
+#app.rest .tube span{color:#9fd6ff;text-shadow:0 0 4px #3aa0ff,0 0 14px #1f7ae099}
+#app.rest .colon i{background:#9fd6ff;box-shadow:0 0 6px #3aa0ff}
+#status{text-align:center;font-size:16px;min-height:22px;margin:4px 0 0;color:#dcc89a}
+</style>
+<div class="nixie brassbox" id="nixie" aria-live="off" role="timer"></div>
+<p id="status"></p>
+<p style="text-align:center;margin:0;min-height:30px"><button id="reset" class="lbl" style="padding:6px 12px;visibility:hidden">Reset clock</button></p>
+
+<style>
+.ctrl{display:flex;justify-content:center;align-items:center;gap:10px;padding:6px 6px 2px}
+.side{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:64px}
+.side button{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#3e2c1d,#160f09);box-shadow:0 0 0 2px var(--brass2),0 4px 10px #000}
+.side button:disabled{opacity:.35}
+.side svg{width:22px;height:22px}
+.lever{position:relative;width:96px;height:118px;display:grid;justify-items:center;cursor:pointer}
+.lever .plate{position:absolute;bottom:0;width:96px;height:62px;border-radius:14px;background:linear-gradient(#d9b06e,#8a6431);box-shadow:inset 0 1px #fff7,inset 0 -2px #0006,0 6px 14px #000}
+.lever .plate::before{content:"";position:absolute;inset:8px 34px;border-radius:6px;background:#140d08;box-shadow:inset 0 2px 4px #000}
+.lever .arm{position:absolute;bottom:31px;left:50%;width:12px;height:76px;margin-left:-6px;transform-origin:50% 100%;transform:rotate(38deg);transition:transform .35s cubic-bezier(.5,1.8,.5,1)}
+.lever .arm::before{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(90deg,#777,#eee 40%,#888)}
+.lever .arm::after{content:"";position:absolute;top:-16px;left:-10px;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9b8a,#b3261e 60%,#5a100c);box-shadow:0 3px 6px #000}
+#app.lit .lever .arm{transform:rotate(-38deg)}
+.lever .tag{position:absolute;bottom:6px;font:600 10px Oswald,sans-serif;letter-spacing:.12em;color:#1d140d;width:100%;display:flex;justify-content:space-between;padding:0 9px}
+</style>
+<div class="ctrl">
+<button class="lever" id="lever" aria-label="Brain lever: start"><span class="plate"></span><span class="arm"></span><span class="tag"><span>OFF</span><span>ON</span></span></button>
+
+</div>
+</section>
+
+<style>
+.mix{display:grid;gap:10px;padding-bottom:12px}
+.snd{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:12px 14px}
+.snd .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:#0006;box-shadow:inset 0 0 0 1px var(--brass2);color:var(--brass)}
+.snd.on .ic{color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber),0 0 12px #ffa53d55}
+.snd .ic svg{width:26px;height:26px}
+.snd h3{margin:0;font-size:20px;font-weight:600;line-height:1.1}
+.snd p{margin:2px 0 6px;font-size:14px;color:#cdb98a}
+input[type=range]{width:100%;accent-color:var(--amber);height:24px}
+.tog{width:56px;height:32px;border-radius:16px;background:#3b2c20;position:relative;flex:none;box-shadow:inset 0 0 0 1px #000}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:linear-gradient(#f3dfb0,#a97d40);box-shadow:0 2px 4px #000;transition:left .2s}
+.tog[aria-checked=true]{background:#a35a1a;box-shadow:inset 0 0 0 1px #000,0 0 10px #ffa53d66}
+.tog[aria-checked=true]::after{left:27px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pills button{padding:6px 10px;min-height:34px;border-radius:16px;font:500 13px Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;box-shadow:inset 0 0 0 1px var(--brass2);color:#cdb98a}
+.pills button[aria-pressed=true]{background:var(--brass);color:#1d140d}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px}
+.opt small{display:block;font-size:14px;color:#cdb98a}
+.preview{display:flex;justify-content:center;margin-top:2px}
+.btn{min-height:48px;padding:10px 22px;border-radius:24px;background:linear-gradient(#e6c584,#a87c3f);color:#1d140d;font:600 15px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 4px 10px #000a,inset 0 1px #fff8}
+.btn.ghost{background:none;color:var(--gold);box-shadow:inset 0 0 0 1px var(--brass)}
+</style>
+<section class="page scroll" id="sounds">
+<h2 class="title">Sound Room</h2>
+<div class="mix" id="mix"></div>
+<div class="opt brassbox"><div>Follow the brain<small>Sounds play only while the brain is on</small></div><button class="tog" role="switch" id="tFollow" aria-label="Sounds follow the brain"></button></div>
+<div class="opt brassbox" style="margin-top:10px"><div>Study chime<small>A soft bell every 15 minutes of focus</small></div><button class="tog" role="switch" id="tChime" aria-label="Study chime"></button></div>
+<div class="preview" style="margin:14px 0 8px"><button class="btn ghost" id="preview">Preview mix</button></div>
+</section>
+
+<style>
+.list{display:grid;gap:10px;padding-bottom:16px}
+.item{display:flex;align-items:center;gap:14px;padding:14px;min-height:60px;text-align:left;width:100%;text-decoration:none;color:inherit}
+.item svg{width:24px;height:24px;color:var(--brass);flex:none}
+.item div{flex:1;font-size:19px}
+.item small{display:block;font-size:14px;color:#cdb98a}
+.credit{text-align:center;font-size:14px;color:#a8946a;margin:10px 0 0}
+.pitch{text-align:center;margin:0 auto 14px;max-width:340px;font-size:18px}
+.msg{padding:14px 16px;margin-bottom:12px}
+.msg p{margin:0}
+.msg .url{margin-top:6px;font:400 14px Oswald,sans-serif;color:var(--amber);word-break:break-all;-webkit-user-select:all;user-select:all}
+</style>
+<section class="page scroll" id="share">
+<h2 class="title">Share</h2>
+<p class="pitch">Know someone who needs to switch their brain on? Send them Brain On Brain Off.</p>
+<div class="msg brassbox"><p id="shareMsg"></p><p class="url" id="shareUrl"></p></div>
+<div class="list">
+<button class="item brassbox" id="shNative" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg><div>Share the app<small>Messages, email and more</small></div></button>
+<button class="item brassbox" id="shCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><div>Copy link<small>Paste it into a text, email or post</small></div></button>
+<a class="item brassbox" id="shX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg><div>Post on X</div></a>
+<a class="item brassbox" id="shFb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg><div>Share on Facebook</div></a>
+</div>
+<p class="credit">A Cedar Rock Media app. Created by David Webb.</p>
+</section>
+
+<style>
+.tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px calc(6px + var(--pad-b));background:linear-gradient(#22180f,#140d08);box-shadow:0 -1px 0 var(--brass2),0 -10px 24px #0008;position:relative;z-index:2}
+.tabs button{white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;justify-content:center;color:#a8946a;font:500 11px Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.tabs svg{width:24px;height:24px}
+.tabs button[aria-current=page]{color:var(--amber)}
+.tabs button[aria-current=page] svg{filter:drop-shadow(0 0 6px #ffa53d99)}
+#app.first .tabs{display:none}
+</style>
+<nav class="tabs" id="tabs">
+<button data-p="focus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.5 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 1 5 3 3 0 0 0 4 2.5V3.8A3 3 0 0 0 9.5 3zM14.5 3a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-1 5 3 3 0 0 1-4 2.5V3.8a3 3 0 0 1 0-.8"/></svg>Focus</button>
+<button data-p="sounds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/></svg>Sounds</button>
+<button data-p="oath"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Take the Oath</button>
+<button data-p="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button>
+</nav>
+
+<style>
+.sheet{position:absolute;inset:0;z-index:10;background:#000a;display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet.on{opacity:1;pointer-events:auto}
+.sheet .body{width:100%;max-height:86%;overflow:auto;padding:10px 18px calc(18px + var(--pad-b));border-radius:20px 20px 0 0;background:linear-gradient(#2b1f15,#17100a);box-shadow:inset 0 1px 0 var(--brass),0 -10px 30px #000;transform:translateY(30px);transition:transform .3s}
+.sheet.on .body{transform:none}
+.grab{width:44px;height:5px;border-radius:3px;background:#a8946a66;margin:0 auto 10px}
+.sheet h3{margin:0 0 10px;text-align:center;font-size:24px;font-weight:600}
+.subs{list-style:none;margin:0 0 12px;padding:0}
+.subs button{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:12px 6px;font-size:21px;border-bottom:1px solid #c39a5b33;min-height:50px}
+.subs button[aria-pressed=true]{color:var(--amber)}
+.subs button[aria-pressed=true]::after{content:"●";font-size:12px;text-shadow:0 0 8px var(--amber)}
+.subs small{font:400 14px Oswald,sans-serif;color:#a8946a}
+.add{display:flex;gap:8px;margin-bottom:14px}
+.add input,.field input{flex:1;font:600 17px "Cormorant Garamond",serif;padding:11px 12px;border-radius:10px;border:1px solid var(--brass2);background:#f1e4c3;color:#1d1710;min-height:48px}
+.row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.field{display:grid;grid-template-columns:1fr 96px;align-items:center;gap:10px;margin-bottom:10px;font-size:18px}
+.field input{text-align:center;font:500 18px Oswald,sans-serif;-webkit-user-select:text;user-select:text}
+#toast{position:absolute;left:50%;top:calc(14px + var(--pad-t));transform:translate(-50%,-10px);background:linear-gradient(#f1e4c3,#d9c38f);color:#1d1710;padding:9px 18px;border-radius:20px;font-size:17px;z-index:30;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap;box-shadow:0 6px 16px #000a}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+
+
+
+
+<div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<audio id="bell" src="snd/chime.mp3" preload="auto"></audio>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const app=$('app');
+const KEY='bobo-v1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const MIN=60000;
+
+/* ---------- state ---------- */
+const D={agreed:false,oathAt:0,follow:true,chime:false,
+  snd:{rain:{on:false,v:.6},fire:{on:false,v:.5},brown:{on:false,v:.5},binaural:{on:false,v:.4,p:'focus'}},
+  T:{running:false,startAt:0,banked:0,lastBell:0}};
+let S=structuredClone(D);
+try{
+  const o=JSON.parse(localStorage.getItem(KEY)||'{}');
+  for(const k of['agreed','oathAt','follow','chime'])if(k in o)S[k]=o[k];
+  for(const k in S.snd)if(o.snd&&o.snd[k])Object.assign(S.snd[k],o.snd[k]);
+  if(o.T&&'running' in o.T&&!('phase' in o.T&&o.T.phase!=='focus'&&o.T.phase!==undefined))Object.assign(S.T,{running:!!o.T.running,startAt:o.T.startAt||0,banked:o.T.banked||0,lastBell:o.T.lastBell||0});
+}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const T=S.T;
+
+/* ---------- navigation ---------- */
+let page='focus';
+function go(p){
+  page=p;
+  for(const s of document.querySelectorAll('.page'))s.classList.toggle('on',s.id===p);
+  for(const b of document.querySelectorAll('.tabs button')){if(b.dataset.p===p)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
+  app.classList.toggle('first',p==='oath'&&!S.agreed);
+  if(p==='oath')drawOath();
+  if(p==='focus')sizeFx();
+  if(typeof fxRun==='function')fxRun();
+}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-p]');if(b)go(b.dataset.p)};
+
+/* ---------- splash & oath ---------- */
+const enter=()=>{if($('splash').classList.contains('gone'))return;$('splash').classList.add('gone');go(S.agreed?'focus':'oath')};
+$('splash').onclick=enter;$('splash').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')enter()};
+setTimeout(enter,3200);
+function drawOath(){
+  $('holdHint').textContent=S.agreed&&S.oathAt?`Oath taken ${new Date(S.oathAt).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})}. Press and hold to renew it.`:'Press and hold to take the oath';
+}
+{
+  const ring=$('holdRing'),hold=$('hold');let raf=0,t0=0;
+  const set=p=>ring.style.strokeDashoffset=440*(1-p);
+  const down=e=>{e.preventDefault();t0=performance.now();cancelAnimationFrame(raf);
+    const step=now=>{const p=Math.min(1,(now-t0)/1400);set(p);
+      if(p>=1){if(navigator.vibrate)navigator.vibrate(30);done();return}raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
+  const up=()=>{cancelAnimationFrame(raf);ring.style.transition='stroke-dashoffset .3s';set(0);setTimeout(()=>ring.style.transition='',300)};
+  const done=()=>{S.agreed=true;S.oathAt=Date.now();save();toast('Oath taken. Your brain is ready.');setTimeout(()=>{set(0);go('focus')},500)};
+  hold.addEventListener('pointerdown',down);for(const ev of['pointerup','pointerleave','pointercancel'])hold.addEventListener(ev,up);
+  hold.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat)down(e)});hold.addEventListener('keyup',up);
+}
+
+/* ---------- timer: the lever is the on/off switch ---------- */
+const elapsed=()=>T.banked+(T.running?Date.now()-T.startAt:0);
+function on(){T.running=true;T.startAt=Date.now();save();sync()}
+function off(){if(!T.running)return;T.banked+=Date.now()-T.startAt;T.running=false;save();sync()}
+const flip=()=>T.running?off():on();
+$('lever').onclick=flip;
+$('jar').onclick=flip;
+$('jar').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
+$('reset').onclick=()=>{T.banked=0;T.lastBell=0;save();sync();toast('Clock reset')};
+function ring(){try{const b=$('bell');b.currentTime=0;b.volume=.9;b.play().catch(()=>{})}catch(e){}if(navigator.vibrate)navigator.vibrate([120,80,120])}
+
+function nixie(str){
+  const el=$('nixie');
+  if(el.dataset.len!==String(str.length)){
+    el.dataset.len=str.length;
+    el.innerHTML=[...str].map(c=>c===':'?'<span class="colon"><i></i><i></i></span>':'<span class="tube"><span></span></span>').join('');
+  }
+  const spans=el.querySelectorAll('.tube>span');let k=0;
+  for(const c of str){if(c===':')continue;if(spans[k].textContent!==c)spans[k].textContent=c;k++}
+  el.setAttribute('aria-label',str);
+}
+function paint(){
+  const e=elapsed(),t=Math.floor(e/1000);
+  nixie(`${pad(t/3600|0)}:${pad((t%3600)/60|0)}:${pad(t%60)}`);
+  const C=540.35;$('prog').style.strokeDashoffset=e?C*(1-(e%3600000)/3600000):C;
+  app.classList.toggle('lit',T.running);
+  $('lever').setAttribute('aria-label',T.running?'Brain lever: switch off':'Brain lever: switch on');
+  $('status').textContent=!T.running&&!e?'Throw the lever to switch your brain on':'';
+  $('reset').style.visibility=!T.running&&e>=1000?'visible':'hidden';
+  if(T.running&&S.chime){const n=Math.floor(e/(15*MIN));if(n>T.lastBell){T.lastBell=n;ring();toast(`${n*15} minutes of focus. Keep going.`);save()}}
+}
+let tick=null;
+function sync(){
+  clearInterval(tick);if(T.running)tick=setInterval(paint,250);
+  paint();audioFollow();fxRun();
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)paint()});
+
+/* ---------- extras ---------- */
+/* the link people receive: change APP_URL to the App Store / Google Play page once the app is listed */
+const APP_URL='https://cedarrockmedia.github.io/brain-on-brain-off/';
+const SHARE_TXT='Take the Maximum Mind Oath and switch your brain on. Try Brain On Brain Off, the study timer that lights up your brain while you focus.';
+$('shareMsg').textContent=SHARE_TXT;$('shareUrl').textContent=APP_URL;
+$('shX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(SHARE_TXT)+'&url='+encodeURIComponent(APP_URL);
+$('shFb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(APP_URL);
+if(navigator.share)$('shNative').hidden=false;
+$('shNative').onclick=()=>navigator.share({title:'Brain On Brain Off',text:SHARE_TXT,url:APP_URL}).catch(e=>{if(e.name!=='AbortError'){$('shNative').hidden=true;toast('Use Copy link instead')}});
+$('shCopy').onclick=()=>navigator.clipboard.writeText(SHARE_TXT+' '+APP_URL).then(()=>toast('Link copied'),()=>toast('Press and hold the link above to copy it'));
+
+/* ---------- sheets & toast ---------- */
+function openSheet(id){$(id).classList.add('on')}
+function closeSheet(id){$(id).classList.remove('on')}
+for(const m of document.querySelectorAll('.sheet'))m.onclick=e=>{if(e.target===m||e.target.closest('[data-close]'))closeSheet(m.id)};
+addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.sheet.on').forEach(m=>closeSheet(m.id))});
+let tt;
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2400)}
+
+/* ---------- sound room (all generated live with Web Audio) ---------- */
+const SND=[
+  {k:'rain',n:'Rain on the Window',d:'Steady rainfall',ic:'<path d="M16 13V8a4 4 0 0 0-8 0M20 13a4 4 0 0 0-4-4"/><path d="M8 17l-1 3M12 15l-1 5M16 17l-1 3"/>'},
+  {k:'fire',n:'Library Fireplace',d:'Low rumble and crackle',ic:'<path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-9-1 2-2 3-3 3 0-2-1-4-3-6 0 4-4 6-4 12 0 4 3 7 7 7z"/>'},
+  {k:'brown',n:'Brown Noise',d:'Deep, even hush that masks chatter',ic:'<path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0" opacity=".5"/>'},
+  {k:'binaural',n:'Binaural Beat',d:'Use with headphones',ic:'<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M8 14v6M16 14v6"/>',presets:{focus:['Focus',14],calm:['Calm',10],deep:['Deep',6]}}
+];
+$('mix').innerHTML=SND.map(s=>`<div class="snd brassbox" id="sn-${s.k}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${s.ic}</svg></span><div><h3>${s.n}</h3><p>${s.d}</p>${s.presets?`<div class="pills" style="margin-bottom:6px">${Object.entries(s.presets).map(([k,[l,hz]])=>`<button data-bp="${k}">${l} ${hz}Hz</button>`).join('')}</div>`:''}<input type="range" min="0" max="1" step="0.01" data-v="${s.k}" aria-label="${s.n} volume"></div><button class="tog" role="switch" data-t="${s.k}" aria-label="${s.n}"></button></div>`).join('');
+function drawMix(){for(const s of SND){const c=S.snd[s.k];const el=$('sn-'+s.k);el.classList.toggle('on',c.on);el.querySelector('.tog').setAttribute('aria-checked',c.on);el.querySelector('input').value=c.v;
+  if(s.presets)el.querySelectorAll('[data-bp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bp===c.p))}
+  $('tFollow').setAttribute('aria-checked',S.follow);$('tChime').setAttribute('aria-checked',S.chime);$('preview').textContent=previewing?'Stop preview':'Preview mix';
+}
+$('mix').onclick=e=>{
+  const t=e.target.closest('[data-t]');if(t){const c=S.snd[t.dataset.t];c.on=!c.on;save();drawMix();ensureAudio();audioFollow();if(c.on&&!audible()&&!told){told=true;toast('Plays when the brain is on. Tap Preview to hear it.')}return}
+  const p=e.target.closest('[data-bp]');if(p){S.snd.binaural.p=p.dataset.bp;save();drawMix();if(A)setBeat();}
+};
+$('mix').oninput=e=>{const k=e.target.dataset.v;if(!k)return;S.snd[k].v=+e.target.value;if(A)A.ch[k].vol.gain.setTargetAtTime(S.snd[k].v,A.ctx.currentTime,.05);save()};
+$('tFollow').onclick=()=>{S.follow=!S.follow;save();drawMix();ensureAudio();audioFollow()};
+$('tChime').onclick=()=>{S.chime=!S.chime;if(S.chime){T.lastBell=Math.floor(elapsed()/(15*MIN));ring()}save();drawMix()};
+let previewing=false,told=false;
+$('preview').onclick=()=>{previewing=!previewing;ensureAudio();if(previewing&&!Object.values(S.snd).some(x=>x.on))toast('Switch on a sound first');audioFollow();drawMix()};
+
+let A=null;
+function noiseBuf(ctx,kind,sec=6){
+  const n=ctx.sampleRate*sec,b=ctx.createBuffer(2,n,ctx.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let last=0,b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+    for(let i=0;i<n;i++){const w=Math.random()*2-1;
+      if(kind==='brown'){last=(last+.02*w)/1.02;d[i]=last*3.5}
+      else if(kind==='pink'){b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.11;b6=w*.115926}
+      else if(kind==='crackle'){d[i]=0}
+      else d[i]=w}
+    if(kind==='crackle'){for(let k=0;k<sec*9;k++){const at=Math.random()*n|0,len=(ctx.sampleRate*(.002+Math.random()*.02))|0,amp=.2+Math.random()*.8;for(let j=0;j<len&&at+j<n;j++)d[at+j]+=(Math.random()*2-1)*amp*Math.exp(-j/(len/4))}}
+    // crossfade loop seam
+    const f=ctx.sampleRate*.05|0;for(let i=0;i<f;i++){const a=i/f;d[i]=d[i]*a+d[n-f+i]*(1-a)}
+  }
+  return b;
+}
+function loopSrc(ctx,buf){const s=ctx.createBufferSource();s.buffer=buf;s.loop=true;s.loopStart=.05;s.loopEnd=buf.duration;s.start();return s}
+function ensureAudio(){
+  if(A){A.ctx.resume();return}
+  let ctx;try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+  const master=ctx.createGain();master.gain.value=.9;master.connect(ctx.destination);
+  const ch={};
+  const chan=k=>{const g=ctx.createGain();g.gain.value=0;const vol=ctx.createGain();vol.gain.value=S.snd[k].v;g.connect(vol).connect(master);ch[k]={g,vol};return g};
+  // rain: pink noise, bandpassed, with slow swell
+  {const g=chan('rain'),s=loopSrc(ctx,noiseBuf(ctx,'pink',8)),hp=ctx.createBiquadFilter(),lp=ctx.createBiquadFilter(),sw=ctx.createGain(),l=ctx.createOscillator(),lg=ctx.createGain();
+   hp.type='highpass';hp.frequency.value=500;lp.type='lowpass';lp.frequency.value=7000;sw.gain.value=.9;l.frequency.value=.07;lg.gain.value=.15;l.connect(lg).connect(sw.gain);l.start();
+   const s2=loopSrc(ctx,noiseBuf(ctx,'crackle',5)),dh=ctx.createBiquadFilter(),dg=ctx.createGain();dh.type='bandpass';dh.frequency.value=3200;dh.Q.value=.8;dg.gain.value=.25;
+   s.connect(hp).connect(lp).connect(sw).connect(g);s2.connect(dh).connect(dg).connect(g)}
+  // fire: brown rumble + crackles
+  {const g=chan('fire'),s=loopSrc(ctx,noiseBuf(ctx,'brown',7)),lp=ctx.createBiquadFilter(),rg=ctx.createGain();lp.type='lowpass';lp.frequency.value=380;rg.gain.value=.9;
+   const c=loopSrc(ctx,noiseBuf(ctx,'crackle',7)),hp=ctx.createBiquadFilter(),cg=ctx.createGain();hp.type='highpass';hp.frequency.value=900;cg.gain.value=.55;
+   s.connect(lp).connect(rg).connect(g);c.connect(hp).connect(cg).connect(g)}
+  // brown noise
+  {const g=chan('brown'),s=loopSrc(ctx,noiseBuf(ctx,'brown',8)),lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;s.connect(lp).connect(g)}
+  // binaural
+  {const g=chan('binaural'),m=ctx.createChannelMerger(2),bg=ctx.createGain();bg.gain.value=.35;m.connect(bg).connect(g);
+   const L=ctx.createOscillator(),R=ctx.createOscillator();L.frequency.value=200;R.frequency.value=214;L.connect(m,0,0);R.connect(m,0,1);L.start();R.start();ch.binaural.R=R}
+  A={ctx,master,ch};setBeat();
+}
+function setBeat(){const hz=SND.find(x=>x.k==='binaural').presets[S.snd.binaural.p][1];A.ch.binaural.R.frequency.setTargetAtTime(200+hz,A.ctx.currentTime,.1)}
+const audible=()=>previewing||!S.follow||T.running;
+function audioFollow(){
+  if(!A)return;const now=A.ctx.currentTime,on=audible();
+  for(const s of SND){const want=on&&S.snd[s.k].on?1:0;A.ch[s.k].g.gain.setTargetAtTime(want,now,want?.6:.35)}
+}
+// first gesture unlocks audio if any sound is switched on
+addEventListener('pointerdown',()=>{if(!A&&Object.values(S.snd).some(x=>x.on)){ensureAudio();audioFollow()}},{once:true,capture:true});
+$('lever').addEventListener('click',()=>{if(Object.values(S.snd).some(x=>x.on)){ensureAudio();audioFollow()}});
+
+/* ---------- neural light inside the jar ---------- */
+const cv=$('fx'),cx=cv.getContext('2d');let W=0,H=0,dpr=1,raf=0,parts=[],synapses=[];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function sizeFx(){const r=cv.getBoundingClientRect();if(!r.width)return;dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+const roFx=new ResizeObserver(sizeFx);roFx.observe(cv);
+function inBrain(){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random());return{x:W*(.5+Math.cos(a)*r*.27),y:H*(.36+Math.sin(a)*r*.15)}}
+function spawn(){const p=inBrain(),q=inBrain();return{x0:p.x,y0:p.y,x1:q.x,y1:q.y,cx:(p.x+q.x)/2+(Math.random()-.5)*W*.15,cy:(p.y+q.y)/2+(Math.random()-.5)*H*.1,t:0,sp:.006+Math.random()*.012,hue:Math.random()<.7?32:330}}
+function frame(){
+  cx.clearRect(0,0,W,H);
+  if(parts.length<26&&Math.random()<.5)parts.push(spawn());
+  cx.globalCompositeOperation='lighter';
+  for(const p of parts){
+    p.t+=p.sp;const u=p.t,v=1-u;
+    const x=v*v*p.x0+2*v*u*p.cx+u*u*p.x1,y=v*v*p.y0+2*v*u*p.cy+u*u*p.y1;
+    const a=Math.sin(Math.PI*Math.min(1,u));
+    const g=cx.createRadialGradient(x,y,0,x,y,W*.035);g.addColorStop(0,`hsla(${p.hue},100%,80%,${.9*a})`);g.addColorStop(1,`hsla(${p.hue},100%,60%,0)`);
+    cx.fillStyle=g;cx.beginPath();cx.arc(x,y,W*.035,0,7);cx.fill();
+    if(u>=1)synapses.push({x,y,life:1});
+  }
+  parts=parts.filter(p=>p.t<1);
+  for(const s of synapses){s.life-=.04;const r=W*.06*(1.2-s.life);const g=cx.createRadialGradient(s.x,s.y,0,s.x,s.y,r);g.addColorStop(0,`rgba(255,240,200,${.7*s.life})`);g.addColorStop(1,'rgba(255,160,80,0)');cx.fillStyle=g;cx.beginPath();cx.arc(s.x,s.y,r,0,7);cx.fill()}
+  synapses=synapses.filter(s=>s.life>0);
+  raf=requestAnimationFrame(frame);
+}
+function fxRun(){cancelAnimationFrame(raf);const on=T.running&&!reduce&&page==='focus';if(on){sizeFx();raf=requestAnimationFrame(frame)}else{parts=[];synapses=[];cx.clearRect(0,0,W,H)}}
+
+/* ---------- boot ---------- */
+drawMix();sync();go(S.agreed?'focus':'oath');
+}
+</script>
+</body>
+</html>
