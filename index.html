@@ -188,8 +188,8 @@ input[type=range]{width:100%;accent-color:var(--amber);height:24px}
 </section>
 
 <style>
-.tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px calc(6px + var(--pad-b));background:linear-gradient(#22180f,#140d08);box-shadow:0 -1px 0 var(--brass2),0 -10px 24px #0008;position:relative;z-index:2}
-.tabs button{white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;justify-content:center;color:#a8946a;font:500 11px Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.tabs{flex:none;display:flex;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px calc(6px + var(--pad-b));background:linear-gradient(#22180f,#140d08);box-shadow:0 -1px 0 var(--brass2),0 -10px 24px #0008;position:relative;z-index:2}
+.tabs button{flex:1 1 0;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;justify-content:center;color:#a8946a;font:500 11px Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .tabs svg{width:24px;height:24px}
 .tabs button[aria-current=page]{color:var(--amber)}
 .tabs button[aria-current=page] svg{filter:drop-shadow(0 0 6px #ffa53d99)}

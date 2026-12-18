@@ -53,7 +53,7 @@ jobs:
           pid=out[0]
           subprocess.run(['adb','forward','tcp:9222','localabstract:webview_devtools_remote_'+pid],capture_output=True)
           tabs=json.load(urllib.request.urlopen('http://127.0.0.1:9222/json'))
-          ws=websocket.create_connection([t for t in tabs if 'appassets' in t.get('url','')][0]['webSocketDebuggerUrl'])
+          ws=websocket.create_connection([t for t in tabs if 'appassets' in t.get('url','')][0]['webSocketDebuggerUrl'],suppress_origin=True)
           js="(function(){var e=document.querySelector(%s);if(!e)return'';var r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2,window.devicePixelRatio].join(' ')})()"%json.dumps(sel)
           ws.send(json.dumps({'id':1,'method':'Runtime.evaluate','params':{'expression':js,'returnByValue':True}}))
           v=json.loads(ws.recv())['result']['result'].get('value','')
