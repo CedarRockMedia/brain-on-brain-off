@@ -1,2 +1,2 @@
 oath button: 540 1577
-lever: 852 1648
+lever: 852 1815
