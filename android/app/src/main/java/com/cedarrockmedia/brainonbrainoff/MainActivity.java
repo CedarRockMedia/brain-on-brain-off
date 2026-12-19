@@ -26,7 +26,9 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 
+import com.google.android.gms.ads.AdListener;
 import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.AdSize;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.MobileAds;
@@ -201,6 +203,7 @@ public class MainActivity extends ComponentActivity {
     /** Ask for ad consent where the law requires it (EEA, UK, Switzerland), then start ads. */
     private void startConsentThenAds() {
         consent = UserMessagingPlatform.getConsentInformation(this);
+        if (DEBUG) Log.i("BOBO", "consent status " + consent.getConsentStatus() + " canRequestAds=" + consent.canRequestAds());
         ConsentRequestParameters params = new ConsentRequestParameters.Builder().build();
         consent.requestConsentInfoUpdate(this, params,
                 () -> UserMessagingPlatform.loadAndShowConsentFormIfRequired(this, formError -> {
@@ -208,6 +211,7 @@ public class MainActivity extends ComponentActivity {
                     updatePrivacyButton();
                 }),
                 requestError -> {
+                    if (DEBUG) Log.w("BOBO", "consent update failed: " + requestError.getMessage());
                     if (consent.canRequestAds()) startAds();
                 });
         // Consent given in an earlier session: ads can start right away.
@@ -236,6 +240,17 @@ public class MainActivity extends ComponentActivity {
         adBox.addView(adView, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
                 android.view.Gravity.CENTER_HORIZONTAL));
+        adView.setAdListener(new AdListener() {
+            @Override
+            public void onAdLoaded() {
+                if (DEBUG) Log.i("BOBO", "ad loaded");
+            }
+
+            @Override
+            public void onAdFailedToLoad(LoadAdError e) {
+                if (DEBUG) Log.w("BOBO", "ad failed: " + e.getCode() + " " + e.getMessage());
+            }
+        });
         adView.loadAd(new AdRequest.Builder().build());
         applyAdVisibility();
     }
@@ -300,6 +315,7 @@ public class MainActivity extends ComponentActivity {
         @JavascriptInterface
         public void setAdVisible(boolean show) {
             runOnUiThread(() -> {
+                if (DEBUG) Log.i("BOBO", "ad wanted " + show + " banner=" + (adView != null));
                 adWanted = show;
                 applyAdVisibility();
             });
