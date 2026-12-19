@@ -21,7 +21,21 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.util.DisplayMetrics;
+import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdSize;
+import com.google.android.gms.ads.AdView;
+import com.google.android.gms.ads.MobileAds;
+import com.google.android.gms.ads.RequestConfiguration;
+import com.google.android.ump.ConsentInformation;
+import com.google.android.ump.ConsentRequestParameters;
+import com.google.android.ump.UserMessagingPlatform;
+
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import androidx.activity.ComponentActivity;
 import androidx.activity.EdgeToEdge;
@@ -45,6 +59,13 @@ public class MainActivity extends ComponentActivity {
     private WebView web;
     private boolean DEBUG;
 
+    // Ads: one bottom banner, hidden while the brain is on.
+    private FrameLayout adBox;
+    private AdView adView;
+    private ConsentInformation consent;
+    private final AtomicBoolean adsStarted = new AtomicBoolean(false);
+    private boolean adWanted = false;
+
     @SuppressLint("SetJavaScriptEnabled")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,12 +76,17 @@ public class MainActivity extends ComponentActivity {
         DEBUG = (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
         if (DEBUG) WebView.setWebContentsDebuggingEnabled(true);
 
-        FrameLayout root = new FrameLayout(this);
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(DARK);
         web = new WebView(this);
         web.setBackgroundColor(DARK);
-        root.addView(web, new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        root.addView(web, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+        adBox = new FrameLayout(this);
+        adBox.setBackgroundColor(DARK);
+        adBox.setVisibility(View.GONE);
+        root.addView(adBox, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         setContentView(root);
 
         // Keep the app clear of the status bar, navigation bar and camera cut-out.
@@ -140,6 +166,8 @@ public class MainActivity extends ComponentActivity {
 
         if (DEBUG) startTestReporter();
 
+        startConsentThenAds();
+
         // Always load fresh: the page keeps its own saved state (oath, clock, sounds),
         // and restoring an old WebView session can leave a blank screen.
         if (DEBUG) Log.i("BOBO", "onCreate, restarted=" + (savedInstanceState != null));
@@ -170,6 +198,62 @@ public class MainActivity extends ComponentActivity {
         });
     }
 
+    /** Ask for ad consent where the law requires it (EEA, UK, Switzerland), then start ads. */
+    private void startConsentThenAds() {
+        consent = UserMessagingPlatform.getConsentInformation(this);
+        ConsentRequestParameters params = new ConsentRequestParameters.Builder().build();
+        consent.requestConsentInfoUpdate(this, params,
+                () -> UserMessagingPlatform.loadAndShowConsentFormIfRequired(this, formError -> {
+                    if (consent.canRequestAds()) startAds();
+                    updatePrivacyButton();
+                }),
+                requestError -> {
+                    if (consent.canRequestAds()) startAds();
+                });
+        // Consent given in an earlier session: ads can start right away.
+        if (consent.canRequestAds()) startAds();
+    }
+
+    private void startAds() {
+        if (adsStarted.getAndSet(true)) return;
+        // Brain On Brain Off is for ages 13 and up: keep ads at a Teen rating or below.
+        MobileAds.setRequestConfiguration(new RequestConfiguration.Builder()
+                .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_T)
+                .build());
+        new Thread(() -> {
+            MobileAds.initialize(this, status -> {});
+            runOnUiThread(this::loadBanner);
+        }).start();
+    }
+
+    private void loadBanner() {
+        if (isFinishing() || isDestroyed()) return;
+        adView = new AdView(this);
+        adView.setAdUnitId(getString(R.string.banner_ad_unit));
+        DisplayMetrics dm = getResources().getDisplayMetrics();
+        int widthDp = (int) (dm.widthPixels / dm.density);
+        adView.setAdSize(AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(this, widthDp));
+        adBox.addView(adView, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
+                android.view.Gravity.CENTER_HORIZONTAL));
+        adView.loadAd(new AdRequest.Builder().build());
+        applyAdVisibility();
+    }
+
+    private void applyAdVisibility() {
+        boolean show = adWanted && adView != null;
+        adBox.setVisibility(show ? View.VISIBLE : View.GONE);
+        if (adView != null) {
+            if (show) adView.resume(); else adView.pause();
+        }
+    }
+
+    private void updatePrivacyButton() {
+        boolean required = consent != null && consent.getPrivacyOptionsRequirementStatus()
+                == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED;
+        web.evaluateJavascript("window.boboPrivacy&&window.boboPrivacy(" + required + ")", null);
+    }
+
     private void openExternal(Uri uri) {
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, uri));
@@ -181,16 +265,19 @@ public class MainActivity extends ComponentActivity {
     protected void onResume() {
         super.onResume();
         web.onResume();
+        if (adView != null && adWanted) adView.resume();
     }
 
     @Override
     protected void onPause() {
+        if (adView != null) adView.pause();
         web.onPause();
         super.onPause();
     }
 
     @Override
     protected void onDestroy() {
+        if (adView != null) adView.destroy();
         if (web != null) web.destroy();
         super.onDestroy();
     }
@@ -205,6 +292,27 @@ public class MainActivity extends ComponentActivity {
                 send.putExtra(Intent.EXTRA_TEXT, text);
                 startActivity(Intent.createChooser(send, getString(R.string.share_title)));
             });
+        }
+
+        /** The page shows the banner only while the brain is off. */
+        @JavascriptInterface
+        public void setAdVisible(boolean show) {
+            runOnUiThread(() -> {
+                adWanted = show;
+                applyAdVisibility();
+            });
+        }
+
+        /** Re-opens the ad consent choices (required where the law gives users that right). */
+        @JavascriptInterface
+        public void showPrivacyOptions() {
+            runOnUiThread(() -> UserMessagingPlatform.showPrivacyOptionsForm(MainActivity.this,
+                    formError -> updatePrivacyButton()));
+        }
+
+        @JavascriptInterface
+        public void pageReady() {
+            runOnUiThread(() -> updatePrivacyButton());
         }
 
         @JavascriptInterface

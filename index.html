@@ -10,6 +10,7 @@
 <style>
 :root{color-scheme:dark;--gold:#ecdcaa;--brass:#c39a5b;--brass2:#8a6431;--amber:#ffa53d;--ink:#1d140d;--bg:#110b07;--pad-b:env(safe-area-inset-bottom,0px);--pad-t:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]:not(.rs){display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--gold);font:600 17px/1.4 "Cormorant Garamond",Cochin,Georgia,serif;overflow:hidden;-webkit-user-select:none;user-select:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
@@ -184,6 +185,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:24px}
 <a class="item brassbox" id="shX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg><div>Post on X</div></a>
 <a class="item brassbox" id="shFb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg><div>Share on Facebook</div></a>
 </div>
+<button class="item brassbox" id="adPrivacy" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/><path d="M12 8v4M12 16h.01"/></svg><div>Ad privacy settings<small>Change your ad consent choices</small></div></button>
 <p class="credit">A Cedar Rock Media app. Created by David Webb.</p>
 </section>
 
@@ -288,7 +290,7 @@ function drawOath(){
     const step=now=>{const p=Math.min(1,(now-t0)/1400);set(p);
       if(p>=1){if(navigator.vibrate)navigator.vibrate(30);done();return}raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
   const up=()=>{cancelAnimationFrame(raf);ring.style.transition='stroke-dashoffset .3s';set(0);setTimeout(()=>ring.style.transition='',300)};
-  const done=()=>{S.agreed=true;S.oathAt=Date.now();save();toast('Oath taken. Your brain is ready.');setTimeout(()=>{set(0);go('focus')},500)};
+  const done=()=>{S.agreed=true;S.oathAt=Date.now();save();sync();toast('Oath taken. Your brain is ready.');setTimeout(()=>{set(0);go('focus')},500)};
   if(window.PointerEvent){hold.addEventListener('pointerdown',down);for(const ev of['pointerup','pointerleave','pointercancel'])hold.addEventListener(ev,up)}
   else{hold.addEventListener('touchstart',down);hold.addEventListener('mousedown',down);for(const ev of['touchend','touchcancel','mouseup','mouseleave'])hold.addEventListener(ev,up)}
   hold.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat)down(e)});hold.addEventListener('keyup',up);
@@ -327,6 +329,7 @@ function paint(){
 let tick=null;
 function sync(){
   try{NATIVE&&NATIVE.keepAwake(!!T.running)}catch(e){}
+  try{NATIVE&&NATIVE.setAdVisible&&NATIVE.setAdVisible(!T.running&&S.agreed)}catch(e){}
   clearInterval(tick);if(T.running)tick=setInterval(paint,250);
   paint();audioFollow();fxRun();
 }
@@ -341,6 +344,8 @@ $('shareMsg').textContent=SHARE_TXT;$('shareUrl').textContent=APP_URL;
 $('shX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(SHARE_TXT)+'&url='+encodeURIComponent(APP_URL);
 $('shFb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(APP_URL);
 if(NATIVE||navigator.share)$('shNative').hidden=false;
+window.boboPrivacy=req=>{$('adPrivacy').hidden=!req};
+$('adPrivacy').onclick=()=>{try{NATIVE.showPrivacyOptions()}catch(e){}};
 $('shNative').onclick=()=>NATIVE?NATIVE.share(SHARE_TXT+' '+APP_URL):navigator.share({title:'Brain On Brain Off',text:SHARE_TXT,url:APP_URL}).catch(e=>{if(e.name!=='AbortError'){$('shNative').hidden=true;toast('Use Copy link instead')}});
 $('shCopy').onclick=()=>(navigator.clipboard?navigator.clipboard.writeText(SHARE_TXT+' '+APP_URL):Promise.reject()).then(()=>toast('Link copied'),()=>toast('Press and hold the link above to copy it'));
 
@@ -458,6 +463,7 @@ window.boboBack=()=>{const open=document.querySelector('.sheet.on');if(open){clo
 
 /* ---------- boot ---------- */
 drawMix();sync();go(S.agreed?'focus':'oath');
+try{NATIVE&&NATIVE.pageReady&&NATIVE.pageReady()}catch(e){}
 }
 </script>
 </body>
