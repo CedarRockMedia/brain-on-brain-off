@@ -1,89 +1,86 @@
-12-19 11:33:49.593  1591  1628 W PackageManager: Package com.cedarrockmedia.brainonbrainoff.test desires unavailable shared library android.ext.adservices; ignoring!
-12-19 11:33:49.593  1591  1628 I PackageManager.DexOptimizer: Running dexopt (dex2oat) on: /data/app/vmdl1334119621.tmp/base.apk pkg=com.cedarrockmedia.brainonbrainoff.test isa=x86 vmSafeMode=false debuggable=true target-filter=interpret-only oatDir = /data/app/vmdl1334119621.tmp/oat sharedLibraries=null
-12-19 11:33:53.355  1591  1628 W PackageManager: Package com.cedarrockmedia.brainonbrainoff.test desires unavailable shared library android.ext.adservices; ignoring!
-12-19 11:33:53.362  1591  1628 W PackageManager: Unknown permission com.google.android.gms.permission.AD_ID in package com.cedarrockmedia.brainonbrainoff.test
-12-19 11:33:53.362  1591  1628 W PackageManager: Unknown permission android.permission.ACCESS_ADSERVICES_AD_ID in package com.cedarrockmedia.brainonbrainoff.test
-12-19 11:33:53.362  1591  1628 W PackageManager: Unknown permission android.permission.ACCESS_ADSERVICES_ATTRIBUTION in package com.cedarrockmedia.brainonbrainoff.test
-12-19 11:33:53.362  1591  1628 W PackageManager: Unknown permission android.permission.ACCESS_ADSERVICES_TOPICS in package com.cedarrockmedia.brainonbrainoff.test
-12-19 11:33:53.363  1591  1628 W PackageManager: Unknown permission android.permission.FOREGROUND_SERVICE in package com.cedarrockmedia.brainonbrainoff.test
-12-19 11:33:53.368  1591  1628 V BackupManagerService: restoreAtInstall pkg=com.cedarrockmedia.brainonbrainoff.test token=1 restoreSet=0
-12-19 11:33:53.511  2669  2669 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-19 11:33:53.512  2669  2669 D AndroidRuntime: CheckJNI is OFF
-12-19 11:33:53.538  2669  2669 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-19 11:33:53.540  1591  2032 I ActivityManager: START u0 {flg=0x10000000 cmp=com.cedarrockmedia.brainonbrainoff.test/com.cedarrockmedia.brainonbrainoff.MainActivity} from uid 2000 on display 0
-12-19 11:33:53.544  2669  2669 D AndroidRuntime: Shutting down VM
-12-19 11:33:53.558  1591  1694 I ActivityManager: Start proc 2701:com.cedarrockmedia.brainonbrainoff.test/u0a62 for activity com.cedarrockmedia.brainonbrainoff.test/com.cedarrockmedia.brainonbrainoff.MainActivity
-12-19 11:33:53.615  2701  2701 W System  : ClassLoader referenced unknown path: /data/app/com.cedarrockmedia.brainonbrainoff.test-1/lib/x86
-12-19 11:33:53.740  2701  2701 V WebViewChromiumFactoryProvider: Binding Chromium to main looper Looper (main, tid 1) {7b619b8}
-12-19 11:33:53.741  2701  2701 I chromium: [INFO:library_loader_hooks.cc(143)] Chromium logging enabled: level = 0, default verbosity = 0
-12-19 11:33:53.747  2701  2701 I cr_BrowserStartup: Initializing chromium process, singleProcess=true
-12-19 11:33:53.770  2701  2701 I cr_DRP  : No DRP key due to exception:java.lang.ClassNotFoundException: com.android.webview.chromium.Drp
-12-19 11:33:53.789  2701  2701 I BOBO    : onCreate, restarted=false
-12-19 11:33:54.064  1591  1623 I ActivityManager: Displayed com.cedarrockmedia.brainonbrainoff.test/com.cedarrockmedia.brainonbrainoff.MainActivity: +521ms
-12-19 11:33:54.089  2701  2750 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
-12-19 11:33:54.089  1591  1623 I WindowManager: Destroying surface Surface(name=Starting com.cedarrockmedia.brainonbrainoff.test) called by com.android.server.wm.WindowStateAnimator.destroySurface:2014 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:881 com.android.server.wm.WindowState.destroyOrSaveSurface:2073 com.android.server.wm.AppWindowToken.destroySurfaces:363 com.android.server.wm.WindowStateAnimator.finishExit:565 com.android.server.wm.WindowStateAnimator.stepAnimationLocked:491 com.android.server.wm.WindowAnimator.updateWindowsLocked:303 com.android.server.wm.WindowAnimator.animateLocked:704 
-12-19 11:33:54.092  2701  2750 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
-12-19 11:33:54.134  2701  2701 I BOBO    : page started https://appassets.androidplatform.net/assets/www/index.html
-12-19 11:33:54.140  2701  2701 I BOBO    : console WARNING: The key "viewport-fit" is not recognized and ignored. @5
-12-19 11:33:54.203  2701  2750 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
-12-19 11:33:54.240  2701  2765 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
-12-19 11:33:54.252  2701  2766 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
-12-19 11:33:54.270  2701  2770 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
-12-19 11:33:54.377  2701  2776 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
-12-19 11:33:54.401  2782  2782 W dex2oat : /system/bin/dex2oat --runtime-arg -classpath --runtime-arg & --debuggable --instruction-set=x86 --instruction-set-features=smp,ssse3,-sse4.1,-sse4.2,-avx,-avx2,-lock_add,-popcnt --runtime-arg -Xrelocate --boot-image=/system/framework/boot.art --runtime-arg -Xms64m --runtime-arg -Xmx512m --instruction-set-variant=x86 --instruction-set-features=default --dex-file=/data/user/0/com.cedarrockmedia.brainonbrainoff.test/cache/1743000482668.jar --oat-fd=124 --oat-location=/data/user/0/com.cedarrockmedia.brainonbrainoff.test/cache/1743000482668.dex --compiler-filter=speed
-12-19 11:33:54.401  2782  2782 I dex2oat : /system/bin/dex2oat --debuggable --dex-file=/data/user/0/com.cedarrockmedia.brainonbrainoff.test/cache/1743000482668.jar --oat-fd=124 --oat-location=/data/user/0/com.cedarrockmedia.brainonbrainoff.test/cache/1743000482668.dex --compiler-filter=speed
-12-19 11:33:54.464  2701  2764 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
-12-19 11:33:54.465  2701  2764 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
-12-19 11:33:54.520  2701  2776 D zzawv   : File /data/user/0/com.cedarrockmedia.brainonbrainoff.test/cache/1743000482668.dex not found. No need for deletion
-12-19 11:33:54.571  2701  2776 I art     : Caused by: java.lang.ClassNotFoundException: Didn't find class "android.app.AppOpsManager$OnOpActiveChangedListener" on path: DexPathList[[zip file "/data/app/com.cedarrockmedia.brainonbrainoff.test-1/base.apk"],nativeLibraryDirectories=[/data/app/com.cedarrockmedia.brainonbrainoff.test-1/lib/x86, /system/lib, /vendor/lib]]
-12-19 11:33:54.577  2701  2776 I art     : Caused by: java.lang.ClassNotFoundException: Didn't find class "android.content.pm.PackageManager$OnChecksumsReadyListener" on path: DexPathList[[zip file "/data/app/com.cedarrockmedia.brainonbrainoff.test-1/base.apk"],nativeLibraryDirectories=[/data/app/com.cedarrockmedia.brainonbrainoff.test-1/lib/x86, /system/lib, /vendor/lib]]
-12-19 11:33:54.587  2701  2780 I art     : Caused by: java.lang.ClassNotFoundException: Didn't find class "android.content.pm.PackageManager$OnChecksumsReadyListener" on path: DexPathList[[zip file "/data/app/com.cedarrockmedia.brainonbrainoff.test-1/base.apk"],nativeLibraryDirectories=[/data/app/com.cedarrockmedia.brainonbrainoff.test-1/lib/x86, /system/lib, /vendor/lib]]
-12-19 11:33:54.597  2701  2799 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
-12-19 11:33:54.602  2701  2813 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
-12-19 11:33:54.621  2701  2754 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
-12-19 11:33:54.626  2701  2815 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
-12-19 11:33:54.630  2701  2814 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
-12-19 11:33:54.660  2701  2701 I BOBO    : page finished https://appassets.androidplatform.net/assets/www/index.html
-12-19 11:33:55.377  2701  2701 I chromium: [INFO:CONSOLE(1123)] "The jsLoaded GMSG has been sent", source: https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html (1123)
-12-19 11:33:57.498  2701  2701 I chromium: [INFO:CONSOLE(1116)] "The jsLoaded GMSG has been sent", source: https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/production/sdk-core-v40-impl.js?n=true&lv=sdk_20190107_RC02 (1116)
-12-19 11:33:59.782  2701  2852 D ProfileInstaller: Installing profile for com.cedarrockmedia.brainonbrainoff.test
-12-19 11:33:59.986  2701  2701 I chromium: [INFO:CONSOLE(1123)] "The jsLoaded GMSG has been sent", source: https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html (1123)
-12-19 11:34:19.672  2870  2870 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-19 11:34:19.681  2870  2870 D AndroidRuntime: CheckJNI is OFF
-12-19 11:34:19.733  2870  2870 D AndroidRuntime: Calling main entry com.android.commands.wm.Wm
-12-19 11:34:19.734  2870  2870 D AndroidRuntime: Shutting down VM
-12-19 11:34:19.944  2879  2879 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-19 11:34:19.946  2879  2879 D AndroidRuntime: CheckJNI is OFF
-12-19 11:34:19.991  2879  2879 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-19 11:34:20.075  2879  2879 D AndroidRuntime: Shutting down VM
-12-19 11:34:25.042  2701  2778 E cr_MediaResource: 	at org.chromium.content.browser.MediaResourceGetter.configure(MediaResourceGetter.java:406)
-12-19 11:34:25.042  2701  2778 E cr_MediaResource: 	at org.chromium.content.browser.MediaResourceGetter.configure(MediaResourceGetter.java:258)
-12-19 11:34:25.042  2701  2778 E cr_MediaResource: 	at org.chromium.content.browser.MediaResourceGetter.extract(MediaResourceGetter.java:139)
-12-19 11:34:25.042  2701  2778 E cr_MediaResource: 	at org.chromium.content.browser.MediaResourceGetter.extractMediaMetadata(MediaResourceGetter.java:119)
-12-19 11:34:27.228  2907  2907 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-19 11:34:27.229  2907  2907 D AndroidRuntime: CheckJNI is OFF
-12-19 11:34:27.266  2907  2907 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-19 11:34:29.858  2907  2907 D AndroidRuntime: Shutting down VM
-12-19 11:34:36.979  2954  2954 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-19 11:34:36.982  2954  2954 D AndroidRuntime: CheckJNI is OFF
-12-19 11:34:37.027  2954  2954 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-19 11:34:37.107  2954  2954 D AndroidRuntime: Shutting down VM
-12-19 11:34:44.373  2969  2969 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-19 11:34:44.375  2969  2969 D AndroidRuntime: CheckJNI is OFF
-12-19 11:34:44.421  2969  2969 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-19 11:34:44.519  2969  2969 D AndroidRuntime: Shutting down VM
-12-19 11:34:50.642  2993  2993 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-19 11:34:50.650  2993  2993 D AndroidRuntime: CheckJNI is OFF
-12-19 11:34:50.702  2993  2993 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-19 11:34:50.823  2993  2993 D AndroidRuntime: Shutting down VM
-12-19 11:34:56.606  3011  3011 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-19 11:34:56.607  3011  3011 D AndroidRuntime: CheckJNI is OFF
-12-19 11:34:56.641  3011  3011 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-19 11:34:56.738  3011  3011 D AndroidRuntime: Shutting down VM
-12-19 11:35:00.540  3027  3027 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-19 11:35:00.541  3027  3027 D AndroidRuntime: CheckJNI is OFF
-12-19 11:35:00.586  3027  3027 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-19 11:35:00.698  3027  3027 D AndroidRuntime: Shutting down VM
-12-19 11:35:01.797  2701  2701 I BOBOTEST: 0,66 {"lever":[752.125,1548.25],"sounds":[405.28125,1784.75],"share":[945.65625,1784.75]}
-12-19 11:35:02.879  2701  2701 I BOBOTEST: 0,66 {"lever":[752.125,1548.25],"sounds":[405.28125,1784.75],"share":[945.65625,1784.75]}
-12-19 11:35:03.949  2701  2701 I BOBOTEST: 0,66 {"lever":[752.125,1548.25],"sounds":[405.28125,1784.75],"share":[945.65625,1784.75]}
+12-19 11:39:28.819  1605  1631 W PackageManager: Package com.cedarrockmedia.brainonbrainoff.test desires unavailable shared library android.ext.adservices; ignoring!
+12-19 11:39:28.822  1605  1631 I PackageManager.DexOptimizer: Running dexopt (dex2oat) on: /data/app/vmdl397142849.tmp/base.apk pkg=com.cedarrockmedia.brainonbrainoff.test isa=x86 vmSafeMode=false debuggable=true target-filter=interpret-only oatDir = /data/app/vmdl397142849.tmp/oat sharedLibraries=null
+12-19 11:39:33.529  1605  1631 W PackageManager: Package com.cedarrockmedia.brainonbrainoff.test desires unavailable shared library android.ext.adservices; ignoring!
+12-19 11:39:33.540  1605  1631 W PackageManager: Unknown permission com.google.android.gms.permission.AD_ID in package com.cedarrockmedia.brainonbrainoff.test
+12-19 11:39:33.540  1605  1631 W PackageManager: Unknown permission android.permission.ACCESS_ADSERVICES_AD_ID in package com.cedarrockmedia.brainonbrainoff.test
+12-19 11:39:33.540  1605  1631 W PackageManager: Unknown permission android.permission.ACCESS_ADSERVICES_ATTRIBUTION in package com.cedarrockmedia.brainonbrainoff.test
+12-19 11:39:33.540  1605  1631 W PackageManager: Unknown permission android.permission.ACCESS_ADSERVICES_TOPICS in package com.cedarrockmedia.brainonbrainoff.test
+12-19 11:39:33.540  1605  1631 W PackageManager: Unknown permission android.permission.FOREGROUND_SERVICE in package com.cedarrockmedia.brainonbrainoff.test
+12-19 11:39:33.548  1605  1631 V BackupManagerService: restoreAtInstall pkg=com.cedarrockmedia.brainonbrainoff.test token=1 restoreSet=0
+12-19 11:39:33.808  2593  2593 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 11:39:33.809  2593  2593 D AndroidRuntime: CheckJNI is OFF
+12-19 11:39:33.845  2593  2593 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-19 11:39:33.849  1605  1757 I ActivityManager: START u0 {flg=0x10000000 cmp=com.cedarrockmedia.brainonbrainoff.test/com.cedarrockmedia.brainonbrainoff.MainActivity} from uid 2000 on display 0
+12-19 11:39:33.855  2593  2593 D AndroidRuntime: Shutting down VM
+12-19 11:39:33.867  1605  1617 I ActivityManager: Start proc 2632:com.cedarrockmedia.brainonbrainoff.test/u0a62 for activity com.cedarrockmedia.brainonbrainoff.test/com.cedarrockmedia.brainonbrainoff.MainActivity
+12-19 11:39:33.921  2632  2632 W System  : ClassLoader referenced unknown path: /data/app/com.cedarrockmedia.brainonbrainoff.test-1/lib/x86
+12-19 11:39:34.090  2632  2632 V WebViewChromiumFactoryProvider: Binding Chromium to main looper Looper (main, tid 1) {6e9ebc8}
+12-19 11:39:34.094  2632  2632 I chromium: [INFO:library_loader_hooks.cc(143)] Chromium logging enabled: level = 0, default verbosity = 0
+12-19 11:39:34.115  2632  2632 I cr_BrowserStartup: Initializing chromium process, singleProcess=true
+12-19 11:39:34.144  2632  2632 I cr_DRP  : No DRP key due to exception:java.lang.ClassNotFoundException: com.android.webview.chromium.Drp
+12-19 11:39:34.164  2632  2632 I BOBO    : onCreate, restarted=false
+12-19 11:39:34.453  1605  1626 I ActivityManager: Displayed com.cedarrockmedia.brainonbrainoff.test/com.cedarrockmedia.brainonbrainoff.MainActivity: +598ms
+12-19 11:39:34.458  2632  2680 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
+12-19 11:39:34.461  2632  2680 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
+12-19 11:39:34.477  1605  1626 I WindowManager: Destroying surface Surface(name=Starting com.cedarrockmedia.brainonbrainoff.test) called by com.android.server.wm.WindowStateAnimator.destroySurface:2014 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:881 com.android.server.wm.WindowState.destroyOrSaveSurface:2073 com.android.server.wm.AppWindowToken.destroySurfaces:363 com.android.server.wm.WindowStateAnimator.finishExit:565 com.android.server.wm.WindowStateAnimator.stepAnimationLocked:491 com.android.server.wm.WindowAnimator.updateWindowsLocked:303 com.android.server.wm.WindowAnimator.animateLocked:704 
+12-19 11:39:34.536  2632  2680 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
+12-19 11:39:34.537  2632  2632 I BOBO    : page started https://appassets.androidplatform.net/assets/www/index.html
+12-19 11:39:34.550  2632  2690 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
+12-19 11:39:34.609  2632  2694 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
+12-19 11:39:34.617  2632  2696 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
+12-19 11:39:34.628  2632  2699 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
+12-19 11:39:34.673  2709  2709 W dex2oat : /system/bin/dex2oat --runtime-arg -classpath --runtime-arg & --debuggable --instruction-set=x86 --instruction-set-features=smp,ssse3,-sse4.1,-sse4.2,-avx,-avx2,-lock_add,-popcnt --runtime-arg -Xrelocate --boot-image=/system/framework/boot.art --runtime-arg -Xms64m --runtime-arg -Xmx512m --instruction-set-variant=x86 --instruction-set-features=default --dex-file=/data/user/0/com.cedarrockmedia.brainonbrainoff.test/cache/1743000482668.jar --oat-fd=77 --oat-location=/data/user/0/com.cedarrockmedia.brainonbrainoff.test/cache/1743000482668.dex --compiler-filter=speed
+12-19 11:39:34.673  2709  2709 I dex2oat : /system/bin/dex2oat --debuggable --dex-file=/data/user/0/com.cedarrockmedia.brainonbrainoff.test/cache/1743000482668.jar --oat-fd=77 --oat-location=/data/user/0/com.cedarrockmedia.brainonbrainoff.test/cache/1743000482668.dex --compiler-filter=speed
+12-19 11:39:34.795  2632  2632 I BOBO    : console WARNING: The key "viewport-fit" is not recognized and ignored. @5
+12-19 11:39:34.861  2632  2699 D zzawv   : File /data/user/0/com.cedarrockmedia.brainonbrainoff.test/cache/1743000482668.dex not found. No need for deletion
+12-19 11:39:34.918  2632  2684 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
+12-19 11:39:34.918  2632  2684 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
+12-19 11:39:34.966  2632  2699 I art     : Caused by: java.lang.ClassNotFoundException: Didn't find class "android.app.AppOpsManager$OnOpActiveChangedListener" on path: DexPathList[[zip file "/data/app/com.cedarrockmedia.brainonbrainoff.test-1/base.apk"],nativeLibraryDirectories=[/data/app/com.cedarrockmedia.brainonbrainoff.test-1/lib/x86, /system/lib, /vendor/lib]]
+12-19 11:39:34.976  2632  2699 I art     : Caused by: java.lang.ClassNotFoundException: Didn't find class "android.content.pm.PackageManager$OnChecksumsReadyListener" on path: DexPathList[[zip file "/data/app/com.cedarrockmedia.brainonbrainoff.test-1/base.apk"],nativeLibraryDirectories=[/data/app/com.cedarrockmedia.brainonbrainoff.test-1/lib/x86, /system/lib, /vendor/lib]]
+12-19 11:39:35.003  2632  2706 I art     : Caused by: java.lang.ClassNotFoundException: Didn't find class "android.content.pm.PackageManager$OnChecksumsReadyListener" on path: DexPathList[[zip file "/data/app/com.cedarrockmedia.brainonbrainoff.test-1/base.apk"],nativeLibraryDirectories=[/data/app/com.cedarrockmedia.brainonbrainoff.test-1/lib/x86, /system/lib, /vendor/lib]]
+12-19 11:39:35.012  2632  2732 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
+12-19 11:39:35.050  2632  2741 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
+12-19 11:39:35.094  2632  2740 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
+12-19 11:39:35.154  2632  2699 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
+12-19 11:39:35.158  2632  2746 W GooglePlayServicesUtil: com.cedarrockmedia.brainonbrainoff.test requires the Google Play Store, but it is missing.
+12-19 11:39:35.533  2632  2632 I BOBO    : page finished https://appassets.androidplatform.net/assets/www/index.html
+12-19 11:39:35.887  2632  2632 I chromium: [INFO:CONSOLE(1123)] "The jsLoaded GMSG has been sent", source: https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html (1123)
+12-19 11:39:38.063  2632  2632 I chromium: [INFO:CONSOLE(1116)] "The jsLoaded GMSG has been sent", source: https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/production/sdk-core-v40-impl.js?n=true&lv=sdk_20190107_RC02 (1116)
+12-19 11:39:40.296  2632  2762 D ProfileInstaller: Installing profile for com.cedarrockmedia.brainonbrainoff.test
+12-19 11:39:41.509  2632  2632 I chromium: [INFO:CONSOLE(1123)] "The jsLoaded GMSG has been sent", source: https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html (1123)
+12-19 11:39:59.926  2848  2848 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 11:39:59.935  2848  2848 D AndroidRuntime: CheckJNI is OFF
+12-19 11:40:00.063  2848  2848 D AndroidRuntime: Calling main entry com.android.commands.wm.Wm
+12-19 11:40:00.064  2848  2848 D AndroidRuntime: Shutting down VM
+12-19 11:40:00.073  2848  2856 I AndroidRuntime: NOTE: attach of thread 'Binder:2848_1' failed
+12-19 11:40:00.357  2857  2857 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 11:40:00.358  2857  2857 D AndroidRuntime: CheckJNI is OFF
+12-19 11:40:00.416  2857  2857 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-19 11:40:00.496  2857  2857 D AndroidRuntime: Shutting down VM
+12-19 11:40:07.989  2876  2876 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 11:40:08.001  2876  2876 D AndroidRuntime: CheckJNI is OFF
+12-19 11:40:08.081  2876  2876 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-19 11:40:10.713  2876  2876 D AndroidRuntime: Shutting down VM
+12-19 11:40:17.928  2920  2920 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 11:40:17.929  2920  2920 D AndroidRuntime: CheckJNI is OFF
+12-19 11:40:18.006  2920  2920 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-19 11:40:18.093  2920  2920 D AndroidRuntime: Shutting down VM
+12-19 11:40:25.564  2945  2945 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 11:40:25.565  2945  2945 D AndroidRuntime: CheckJNI is OFF
+12-19 11:40:25.609  2945  2945 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-19 11:40:25.698  2945  2945 D AndroidRuntime: Shutting down VM
+12-19 11:40:31.966  2970  2970 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 11:40:31.968  2970  2970 D AndroidRuntime: CheckJNI is OFF
+12-19 11:40:32.034  2970  2970 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-19 11:40:32.159  2970  2970 D AndroidRuntime: Shutting down VM
+12-19 11:40:38.284  2992  2992 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 11:40:38.285  2992  2992 D AndroidRuntime: CheckJNI is OFF
+12-19 11:40:38.317  2992  2992 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-19 11:40:38.412  2992  2992 D AndroidRuntime: Shutting down VM
+12-19 11:40:42.300  3008  3008 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 11:40:42.301  3008  3008 D AndroidRuntime: CheckJNI is OFF
+12-19 11:40:42.366  3008  3008 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-19 11:40:42.523  3008  3008 D AndroidRuntime: Shutting down VM
+12-19 11:40:43.520  2632  2632 I BOBOTEST: 0,66 {"lever":[752.125,1548.25],"sounds":[405.28125,1784.75],"share":[945.65625,1784.75]}
+12-19 11:40:44.561  2632  2632 I BOBOTEST: 0,66 {"lever":[752.125,1548.25],"sounds":[405.28125,1784.75],"share":[945.65625,1784.75]}
+12-19 11:40:45.691  2632  2632 I BOBOTEST: 0,66 {"lever":[752.125,1548.25],"sounds":[405.28125,1784.75],"share":[945.65625,1784.75]}
