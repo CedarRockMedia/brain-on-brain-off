@@ -273,6 +273,7 @@ function go(p){
   if(p==='oath')drawOath();
   if(p==='focus'){if(typeof fitJar==='function')setTimeout(fitJar,0);sizeFx()}
   if(typeof fxRun==='function')fxRun();
+  if(typeof adSync==='function')adSync();
 }
 $('tabs').onclick=e=>{const b=e.target.closest('[data-p]');if(b)go(b.dataset.p)};
 
@@ -329,7 +330,7 @@ function paint(){
 let tick=null;
 function sync(){
   try{NATIVE&&NATIVE.keepAwake(!!T.running)}catch(e){}
-  try{NATIVE&&NATIVE.setAdVisible&&NATIVE.setAdVisible(!T.running&&S.agreed)}catch(e){}
+  adSync();
   clearInterval(tick);if(T.running)tick=setInterval(paint,250);
   paint();audioFollow();fxRun();
 }
@@ -338,6 +339,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)paint()});
 /* ---------- extras ---------- */
 /* the link people receive: change APP_URL to the App Store / Google Play page once the app is listed */
 const NATIVE=window.Android||null;
+function adSync(){try{NATIVE&&NATIVE.setAdVisible&&NATIVE.setAdVisible(!T.running&&S.agreed&&page!=='oath')}catch(e){}}
 const APP_URL=NATIVE?'https://play.google.com/store/apps/details?id=com.cedarrockmedia.brainonbrainoff':'https://cedarrockmedia.github.io/brain-on-brain-off/';
 const SHARE_TXT='Take the Maximum Mind Oath and switch your brain on. Try Brain On Brain Off, the study timer that lights up your brain while you focus.';
 $('shareMsg').textContent=SHARE_TXT;$('shareUrl').textContent=APP_URL;

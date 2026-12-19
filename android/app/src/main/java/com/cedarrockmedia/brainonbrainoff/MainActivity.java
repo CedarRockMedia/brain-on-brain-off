@@ -184,7 +184,7 @@ public class MainActivity extends ComponentActivity {
         h.post(new Runnable() {
             @Override
             public void run() {
-                if (web == null) return;
+                if (web == null || isDestroyed()) return;
                 final int[] at = new int[2];
                 web.getLocationOnScreen(at);
                 web.evaluateJavascript(js, v -> {
@@ -215,7 +215,7 @@ public class MainActivity extends ComponentActivity {
     }
 
     private void startAds() {
-        if (adsStarted.getAndSet(true)) return;
+        if (isDestroyed() || adsStarted.getAndSet(true)) return;
         // Brain On Brain Off is for ages 13 and up: keep ads at a Teen rating or below.
         MobileAds.setRequestConfiguration(new RequestConfiguration.Builder()
                 .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_T)
@@ -249,6 +249,7 @@ public class MainActivity extends ComponentActivity {
     }
 
     private void updatePrivacyButton() {
+        if (web == null || isDestroyed()) return;
         boolean required = consent != null && consent.getPrivacyOptionsRequirementStatus()
                 == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED;
         web.evaluateJavascript("window.boboPrivacy&&window.boboPrivacy(" + required + ")", null);
@@ -279,6 +280,7 @@ public class MainActivity extends ComponentActivity {
     protected void onDestroy() {
         if (adView != null) adView.destroy();
         if (web != null) web.destroy();
+        web = null;
         super.onDestroy();
     }
 
