@@ -201,18 +201,28 @@ public class MainActivity extends ComponentActivity {
     }
 
     /** Ask for ad consent where the law requires it (EEA, UK, Switzerland), then start ads. */
+    private boolean consentBusy;
+    private final Handler retry = new Handler(Looper.getMainLooper());
+
     private void startConsentThenAds() {
+        if (isDestroyed() || consentBusy || adsStarted.get()) return;
+        consentBusy = true;
         consent = UserMessagingPlatform.getConsentInformation(this);
         if (DEBUG) Log.i("BOBO", "consent status " + consent.getConsentStatus() + " canRequestAds=" + consent.canRequestAds());
         ConsentRequestParameters params = new ConsentRequestParameters.Builder().build();
         consent.requestConsentInfoUpdate(this, params,
                 () -> UserMessagingPlatform.loadAndShowConsentFormIfRequired(this, formError -> {
+                    consentBusy = false;
+                    if (isDestroyed()) return;
                     if (consent.canRequestAds()) startAds();
                     updatePrivacyButton();
                 }),
                 requestError -> {
                     if (DEBUG) Log.w("BOBO", "consent update failed: " + requestError.getMessage());
+                    consentBusy = false;
+                    if (isDestroyed()) return;
                     if (consent.canRequestAds()) startAds();
+                    else retry.postDelayed(this::startConsentThenAds, 30000);
                 });
         // Consent given in an earlier session: ads can start right away.
         if (consent.canRequestAds()) startAds();
@@ -282,6 +292,7 @@ public class MainActivity extends ComponentActivity {
         super.onResume();
         web.onResume();
         if (adView != null && adWanted) adView.resume();
+        if (consent != null) startConsentThenAds();
     }
 
     @Override
@@ -293,6 +304,7 @@ public class MainActivity extends ComponentActivity {
 
     @Override
     protected void onDestroy() {
+        retry.removeCallbacksAndMessages(null);
         if (adView != null) adView.destroy();
         if (web != null) web.destroy();
         web = null;
